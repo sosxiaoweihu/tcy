@@ -681,6 +681,98 @@
   color: #fff;
 }
 
+.im-refund-card {
+  display: grid;
+  gap: 2.4cqw;
+  width: 77cqw;
+  max-width: calc(100% - 9.5cqw);
+}
+
+.im-refund-heading,.im-refund-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+
+.im-refund-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 3.45cqw;
+  font-weight: 600;
+}
+
+.im-refund-status {
+  flex: none;
+  padding: 0.35cqw 1.4cqw;
+  border-radius: var(--radius-sm);
+  background: #fff7e8;
+  color: #955200;
+  font-size: 2.65cqw;
+  white-space: nowrap;
+}
+
+.im-refund-product {
+  display: grid;
+  grid-template-columns: 13cqw minmax(0, 1fr);
+  gap: 2cqw;
+  align-items: center;
+}
+
+.im-refund-product-image {
+  width: 13cqw;
+  height: 13cqw;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-radius: 2cqw;
+}
+
+.im-refund-product-copy {
+  display: grid;
+  gap: 0.6cqw;
+  color: var(--color-text-secondary);
+  font-size: 2.7cqw;
+}
+
+.im-refund-product-copy > strong {
+  color: var(--color-text-primary);
+  font-size: 3.05cqw;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.im-refund-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2cqw;
+}
+
+.im-refund-amount > b {
+  color: var(--color-danger);
+  font-size: 4cqw;
+  font-weight: 600;
+}
+
+.im-refund-number {
+  color: var(--color-text-secondary);
+  font-size: 2.7cqw;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.im-refund-action {
+  flex: none;
+  min-height: 8cqw;
+  padding: 0 3cqw;
+  border: 0;
+  border-radius: 4cqw;
+  background: #2f6cff;
+  color: #fff;
+  font-size: 3cqw;
+  cursor: pointer;
+}
+
 .im-reply-box {
   min-height: 15cqw;
   display: grid;

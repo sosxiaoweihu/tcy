@@ -1,4 +1,17 @@
 function openConstructionPage(pageName, shouldAddTab = true) {
+  if (pageName === "退单管理（新）") { openNewRefundManagementPage(shouldAddTab); return; }
+  if (pageName === "jpy / 退单管理") { openJpyRefundPage(shouldAddTab); return; }
+  if (pageName === "qnh / 退单管理") { openQnhRefundPage(shouldAddTab); return; }
+  if (pageName === "qnh / 订单管理") { openQnhOrderPage(shouldAddTab); return; }
+  if (pageName === "jpy / 订单管理") { openJpyOrderPage(shouldAddTab); return; }
+  if (pageName === "订单管理（新）") { openNewOrderManagementPage(shouldAddTab); return; }
+  if (pageName.startsWith("qnh / ")) {
+    switchModule("qnh");
+    document.getElementById("qnhMenu").hidden = true;
+    document.querySelectorAll("#qnhMenu [data-page]").forEach((button) => {
+      button.classList.toggle("active", button.dataset.page === pageName);
+    });
+  }
   if (pageName === "同城商品") { openCityCatalogPage(shouldAddTab); return; }
   if (pageName === "同城销售总览") {
     openSalesOverviewPage(shouldAddTab);

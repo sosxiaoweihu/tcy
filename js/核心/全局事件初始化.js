@@ -1,4 +1,10 @@
 document.addEventListener("click", (event) => {
+  if (!event.target.closest("#jpyMenu") && !event.target.closest("[data-nav='jpy']")) {
+    document.getElementById("jpyMenu").hidden = true;
+  }
+  if (!event.target.closest("#qnhMenu") && !event.target.closest("[data-nav='qnh']")) {
+    document.getElementById("qnhMenu").hidden = true;
+  }
   if (!event.target.closest(".menu-wrap")) {
     document.querySelector("#moreMenu").classList.remove("open");
   }

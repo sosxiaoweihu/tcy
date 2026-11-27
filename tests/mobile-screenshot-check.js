@@ -101,6 +101,20 @@
             $('#pmRows .pm-channel-name').textContent !== '美团外卖') throw new Error('下载菜单、商品名称省略或渠道文字显示异常');
       }],
       ['同城商品管理',async()=>tool('#openCityProducts')],
+      ['商品管理全屏扫一扫',async()=>{
+        click('[data-cp-scan]');
+        const pageRect=$('#cityProductsPage').getBoundingClientRect(),scanRect=$('#cpScanDialog').getBoundingClientRect();
+        if ($('.cp-scan-sheet').hidden || $('#cpScanTitle').textContent !== '扫一扫' ||
+            Math.abs(pageRect.width-scanRect.width)>1 || Math.abs(pageRect.height-scanRect.height)>1 ||
+            !$('.cp-scan-camera') || $('.cp-scan-form') || $('[data-cp-scan-example]')) throw new Error('未直接进入全屏取景');
+      }],
+      ['窄屏全屏扫码截图',async()=>{frame.style.width='511px';await settle();}],
+      ['商品扫码返回管理',async()=>{
+        frame.style.width='1280px';await settle();
+        click('[data-cp-scan-close]');
+        if (!$('.cp-scan-sheet').hidden || $('.cp-search input').value !== '' ||
+            !$('.cp-list').textContent.includes('迷彩千禧')) throw new Error('扫码关闭未保留列表');
+      }],
       ['商品搜索结果',async()=>{const form=$('.cp-search');form.querySelector('input').value='番茄';form.dispatchEvent(new app.Event('submit',{bubbles:true,cancelable:true}));}],
       ['批量管理全选',async()=>{click('[data-cp-back]');click('[data-cp-batch]');click('[data-cp-all]');}],
       ['商品详情开关上架',async()=>click('[data-cp-detail="1"]')],
@@ -110,6 +124,18 @@
       ['评价列表含星级及图片',async()=>tool('#openOrderReviews')],
       ['IM消息列表',async()=>tool('#openImMessage')],
       ['IM会话详情',async()=>click('[data-im-conversation]')],
+      ['饿了么顾客退款卡片', async () => {
+        click('#imBackButton');
+        click('[data-im-tab="all"]');
+        $('#imChannelFilter').value = '饿了么';
+        $('#imChannelFilter').dispatchEvent(new app.Event('change'));
+        click('[data-im-conversation="im-ele-refund"]');
+        const card = $('.im-refund-card');
+        if (!card.textContent.includes('¥36.70') || !card.textContent.includes('共2件') ||
+            card.querySelector('.im-refund-status')?.textContent !== '待处理' ||
+            !card.querySelector('.im-refund-number')?.textContent.includes('3000043810271341') ||
+            !card.querySelector('[data-im-refund-action]')) throw new Error('退款卡片内容不完整');
+      }],
       ['三方订单列表',async()=>tool('#openThirdPartyOrder')],
       ['三方订单返图',async()=>click('[data-open-third-party-photo]')]
     ];
@@ -131,6 +157,17 @@
           if(Math.abs(width-rect.width*2)>3||Math.abs(height-rect.height*2)>3)throw new Error(`尺寸异常：${width}×${height}，目标${rect.width}×${rect.height}`);
           if(height/width<1.8||height/width>2.4)throw new Error('截图包含手机外内容或被截断');
           const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
+          if (name === '饿了么顾客退款卡片') {
+            const thumb = $('.im-refund-product-image').getBoundingClientRect();
+            const sample = ctx.getImageData(
+              Math.round((thumb.left - rect.left + thumb.width * 0.2) * 2),
+              Math.round((thumb.top - rect.top + thumb.height * 0.2) * 2),
+              Math.round(thumb.width * 1.2), Math.round(thumb.height * 1.2)
+            ).data;
+            if (!sample.some((channel, index) => index % 4 === 0 && channel < 180)) {
+              throw new Error('退款商品缩略图未绘制到 PNG');
+            }
+          }
           const pixels=ctx.getImageData(0,0,width,height).data,colors=new Set();let opaque=0;
           for(let i=0;i<pixels.length;i+=64){if(pixels[i+3]>200)opaque++;colors.add(`${pixels[i]>>4},${pixels[i+1]>>4},${pixels[i+2]>>4}`);}
           if(colors.size<20||opaque<width*height/64)throw new Error('图片为空白或主要内容透明');

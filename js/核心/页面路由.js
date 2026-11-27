@@ -100,6 +100,14 @@ function closeTab(pageName) {
 }
 
 function switchModule(moduleName) {
+  if (moduleName !== "同城") document.getElementById("cityRefundNewPage").hidden = true;
+  document.getElementById("jpyRefundPage").hidden = true;
+  document.getElementById("qnhRefundPage").hidden = true;
+  document.getElementById("qnhOrderPage").hidden = true;
+  document.getElementById("jpyMenu").hidden = true;
+  document.getElementById("jpyOrderPage").hidden = true;
+  if (moduleName !== "同城") document.getElementById("cityOrderNewPage").hidden = true;
+  document.getElementById("qnhMenu").hidden = true;
   if (moduleName !== "同城") document.getElementById("cityCatalogPage").hidden = true;
   if (moduleName !== "同城") document.getElementById("salesOverviewPage").hidden = true;
   if (moduleName !== "同城") document.getElementById("absenceReport2Page").hidden = true;
@@ -166,6 +174,8 @@ function switchModule(moduleName) {
   cityShelfPlanPage.hidden = true;
   constructionPage.hidden = false;
   constructionTitle.textContent = `${moduleName}建设中`;
+  if (moduleName === "qnh") document.getElementById("qnhMenu").hidden = false;
+  if (moduleName === "jpy") document.getElementById("jpyMenu").hidden = false;
 }
 
 function openTongchengProductPage(pageName = "商品2", shouldAddTab = true) {

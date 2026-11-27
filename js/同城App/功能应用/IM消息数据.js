@@ -129,6 +129,31 @@ const imConversations = [
     ]
   },
   {
+    id: "im-ele-refund",
+    channel: "饿了么",
+    customerName: "顾客-b09451e6e66",
+    order: null,
+    stores: ["家得福海棠店"],
+    time: "10月27日",
+    date: "10月27日",
+    pending: true,
+    unread: 1,
+    messages: [{
+      sender: "customer",
+      time: "10月27日 13:41",
+      text: "我申请了退款，麻烦尽快通过",
+      refund: {
+        product: "青岛白啤4.1度500ml*3",
+        image: "./assets/im/refund-product.png",
+        appliedAt: "10-27 13:41",
+        status: "待处理",
+        refundNo: "3000043810271341",
+        amount: "36.70",
+        quantity: 2
+      }
+    }]
+  },
+  {
     id: "im-005",
     channel: "美团外卖",
     customerName: "周女士",

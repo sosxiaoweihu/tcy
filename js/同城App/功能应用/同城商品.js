@@ -85,8 +85,20 @@
   function leaveResults(){
     results=false;keyword='';selected.clear();$('.cp-search input').value='';render();$('.cp-content').scrollTop=0;
   }
+  function closeScanner(restoreFocus=true){
+    $('.cp-scan-sheet').hidden=true;
+    if(restoreFocus)$('[data-cp-scan]').focus({preventScroll:true});
+  }
+  $('[data-cp-scan]').addEventListener('click',()=>{
+    $('.cp-scan-sheet').hidden=false;
+    $('[data-cp-scan-close]').focus({preventScroll:true});
+  });
+  $('[data-cp-scan-close]').addEventListener('click',()=>closeScanner());
+  $('.cp-scan-sheet').addEventListener('keydown',event=>{
+    if(event.key==='Tab'){event.preventDefault();$('[data-cp-scan-close]').focus();}
+  });
   function changeAvailability(product,action){product.available=action==='up';product.paused=action==='pause';product.channelStates.forEach(c=>c.available=product.available);}
-  function openPage(){detailProduct=null;draftChannels=[];setRetailUnionAppOpen(true);entry.hidden=true;[openRetailUnionApp,closeRetailUnionApp,openThirdPartyOrder,openImMessage,openProductRecord,document.getElementById('openOrderReviews')].forEach(b=>b.hidden=true);page.hidden=false;leaveResults();}
+  function openPage(){closeScanner(false);detailProduct=null;draftChannels=[];setRetailUnionAppOpen(true);entry.hidden=true;[openRetailUnionApp,closeRetailUnionApp,openThirdPartyOrder,openImMessage,openProductRecord,document.getElementById('openOrderReviews')].forEach(b=>b.hidden=true);page.hidden=false;leaveResults();}
   entry.addEventListener('click',openPage);
   $('[data-cp-back]').addEventListener('click',()=>{if(detailProduct){closeDetail();return;}if(results){leaveResults();return;}selected.clear();$('.cp-sheet').hidden=true;setRetailUnionAppOpen(true);});
   $('[data-cp-search-close]').addEventListener('click',()=>detailProduct?closeDetail():leaveResults());
@@ -127,7 +139,7 @@
     if(b.dataset.store){store=b.dataset.store;selected.clear();$('.cp-sheet').hidden=true;render();toast('已切换至'+store);}
   });
   page.addEventListener('change',e=>{if(e.target.hasAttribute('data-cp-channel')&&detailProduct){draftChannels[Number(e.target.dataset.cpChannel)].available=e.target.checked;e.target.previousElementSibling.textContent=e.target.checked?'上架':'下架';}if(e.target.matches('.cp-check')){const id=Number(e.target.dataset.id);e.target.checked?selected.add(id):selected.delete(id);render();}if(e.target.hasAttribute('data-cp-all')){selected=e.target.checked?new Set(visible.map(p=>p.id)):new Set();render();}});
-  page.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('.cp-sheet').hidden)$('.cp-sheet').hidden=true;else if(detailProduct)closeDetail();else if(results)leaveResults();}});
+  page.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('.cp-scan-sheet').hidden)closeScanner();else if(!$('.cp-sheet').hidden)$('.cp-sheet').hidden=true;else if(detailProduct)closeDetail();else if(results)leaveResults();}});
   page.appSession={
     open:openPage,
     capture:()=>({

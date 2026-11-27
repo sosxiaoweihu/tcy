@@ -1,0 +1,30 @@
+<section id="qnhOrderPage" class="qno-page" aria-label="qnh 订单管理" hidden>
+  <div id="qnoListView">
+    <nav id="qnoViewTabs" class="qno-status-tabs qno-view-tabs" aria-label="订单视图"><button class="active" type="button" data-qno-view="orders">订单列表</button><button type="button" data-qno-view="lines">订单明细</button></nav>
+    <form id="qnoFilters" class="qno-filters" aria-label="qnh订单筛选">
+      <div class="qno-filter-main">
+        <label class="qno-field"><span>订单号：</span><input name="orderNo" placeholder="请输入至少四位数字尾号查询" /></label>
+        <label class="qno-field"><span>渠道：</span><select name="channel"><option value="">请选择</option><option>饿了么</option><option>美团闪购</option></select></label>
+        <label class="qno-field"><span>门店：</span><select id="qnoStore" name="store"><option value="">请选择</option></select></label>
+        <div class="qno-filter-actions"><button class="qno-button qno-outline" type="reset">重置</button><button class="qno-button qno-primary" type="submit">查询</button><button id="qnoExpand" class="qno-expand" type="button" aria-label="展开筛选" aria-controls="qnoAdvanced" aria-expanded="false">⌄</button></div>
+      </div>
+      <div id="qnoAdvanced" class="qno-filter-advanced" hidden>
+        <label class="qno-field"><span>商品名称：</span><input name="product" placeholder="如输入数字或字母至少输入2位" /></label>
+        <label class="qno-field"><span>是否预订单：</span><select name="reserved"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>
+        <label class="qno-field"><span>订单标识：</span><select name="tag" id="qnoTagFilter"><option value="">请选择</option></select></label>
+        <label class="qno-field qno-date-field"><span>下单时间：</span><span class="qno-range"><input name="start" type="date" value="2026-11-14" aria-label="开始日期" /><span>—</span><input name="end" type="date" value="2026-11-20" aria-label="结束日期" /></span></label>
+        <label class="qno-field"><span>顾客姓名：</span><input name="customer" placeholder="请输入" /></label>
+        <label class="qno-field qno-address-field"><span>顾客收货地址：</span><input name="address" placeholder="请输入" /></label>
+        <label class="qno-field"><span>配送类型：</span><select name="deliveryType"><option value="">请选择</option><option>平台配送</option></select></label>
+        <label class="qno-field"><span>骑手牵牛花账号：</span><input name="riderAccount" placeholder="请输入骑手牵牛花账号" /></label>
+        <label class="qno-field"><span>核销状态：</span><select name="verified"><option value="">请选择</option><option>未核销</option><option>已核销</option></select></label>
+        <label class="qno-field"><span>配送状态：</span><select name="deliveryState"><option value="">请选择</option><option>等待分配骑手</option><option>待骑手接单</option><option>骑手已接单</option><option>骑手已到店</option><option>骑手已取货</option></select></label>
+      </div>
+    </form>
+    <div class="qno-overview"><span>预计收入金额 <strong id="qnoIncome">¥86938.55</strong></span><span>用户实付金额 <strong id="qnoPaid">¥84595.29</strong></span><button id="qnoExport" class="qno-button qno-outline" type="button">导出</button></div>
+    <section class="qno-list-panel" aria-label="qnh订单列表"><nav id="qnoStatusTabs" class="qno-status-tabs" aria-label="订单状态"></nav><div id="qnoOrders" class="qno-orders"></div><footer class="qno-pagination"><span id="qnoTotal"></span><div id="qnoPages" class="qno-pages"></div><select id="qnoSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="qnoJump" type="number" min="1" value="1" aria-label="qnh订单页码" /> 页</label></footer></section>
+  </div>
+  <section id="qnoDetailView" class="qnd-page" aria-label="qnh订单详情" hidden></section>
+  <dialog id="qnoDialog" class="qno-dialog" aria-labelledby="qnoDialogTitle"><header><h2 id="qnoDialogTitle"></h2><button type="button" data-qno-close aria-label="关闭弹窗">×</button></header><div id="qnoDialogBody"></div><footer id="qnoDialogFooter"></footer></dialog>
+  <div id="qnoToast" class="qno-toast" role="status" hidden></div>
+</section>

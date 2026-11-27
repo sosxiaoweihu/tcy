@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>同城商品管理 Design System v0.1</title>
     <link rel="stylesheet" href="./styles/tokens.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261117-monitor-rank-dropdown" />
+    <link rel="stylesheet" href="./styles.css?v=20261127-sticky-status" />
   </head>
   <body>
     <div class="app-shell">
@@ -28,6 +28,8 @@
           <button data-nav="数据">数据</button>
           <button data-nav="组织">组织</button>
           <button data-nav="配置">配置</button>
+          <button data-nav="qnh">qnh</button>
+          <button data-nav="jpy">jpy</button>
         </nav>
       </aside>
 
@@ -58,7 +60,9 @@
           <h2>同城订单管理</h2>
           <div class="module-links">
             <button data-page="订单管理">订单管理</button>
+            <button data-page="订单管理（新）">订单管理（新）</button>
             <button data-page="退单管理">退单管理</button>
+            <button data-page="退单管理（新）">退单管理（新）</button>
             <button data-page="订单预警">订单预警</button>
             <button data-page="同城销售明细">同城销售明细</button>
             <button data-page="同城销售看板">同城销售看板</button>
@@ -126,6 +130,27 @@
           <h2>三方商品</h2>
           <div class="module-links single-column">
             <button data-page="商品池管理">商品池管理</button>
+          </div>
+        </section>
+      </aside>
+
+
+      <aside class="module-panel" id="qnhMenu" hidden aria-label="qnh 功能菜单">
+        <section class="module-group">
+          <h2>订单管理</h2>
+          <div class="module-links single-column">
+            <button data-page="qnh / 订单管理">订单管理</button>
+            <button data-page="qnh / 退单管理">退单管理</button>
+          </div>
+        </section>
+      </aside>
+
+      <aside class="module-panel" id="jpyMenu" hidden aria-label="jpy 功能菜单">
+        <section class="module-group">
+          <h2>订单管理</h2>
+          <div class="module-links single-column">
+            <button data-page="jpy / 订单管理">订单管理</button>
+            <button data-page="jpy / 退单管理">退单管理</button>
           </div>
         </section>
       </aside>
@@ -560,7 +585,7 @@
 </section>
 <section class="city-products-page" id="cityProductsPage" aria-label="商品管理" hidden>
   <header class="cp-top"><div class="cp-status"><strong>10:25</strong><span>▥ 4G <b>94</b></span></div><div class="cp-title"><button type="button" data-cp-back aria-label="返回全部工具">〈</button><button type="button" class="cp-search-close" data-cp-search-close aria-label="关闭搜索结果" hidden>×</button><h1>商品管理</h1></div></header>
-  <form class="cp-search" role="search"><span aria-hidden="true"></span><input aria-label="商品编码、条码或名称" placeholder="请输入商品编码/条码/名称"><button type="submit">搜索</button></form>
+  <form class="cp-search" role="search"><span aria-hidden="true"></span><input aria-label="商品编码、条码或名称" placeholder="请输入商品编码/条码/名称"><button class="cp-scan-trigger" type="button" data-cp-scan aria-label="扫一扫" aria-haspopup="dialog" aria-controls="cpScanDialog"><i class="cp-scan-icon" aria-hidden="true"></i></button><button type="submit">搜索</button></form>
   <nav class="cp-tabs" aria-label="商品状态"></nav>
   <div class="cp-main"><nav class="cp-categories" aria-label="商品分类"></nav><section class="cp-content"><header><strong id="cpCategoryTitle">水果类</strong><button type="button" data-cp-batch>批量管理</button></header><div class="cp-list"></div></section></div>
   <div class="cp-batch" hidden><label><input type="checkbox" data-cp-all>全选</label><span data-cp-selected aria-live="polite">已选0件</span><div class="cp-batch-buttons"><button type="button" data-cp-batch-action="up">批量上架</button><button type="button" data-cp-batch-action="down">批量下架</button><button type="button" data-cp-batch-action="pause">临时下架</button></div></div>
@@ -577,6 +602,16 @@
     <footer class="cp-detail-footer"><button type="button" data-cp-detail-cancel>取消</button></footer>
   </section>
   <div class="cp-sheet" hidden><button class="cp-mask" type="button" aria-label="关闭门店选择"></button><section role="dialog" aria-modal="true" aria-label="选择门店"><header><strong>选择门店</strong><button type="button" data-cp-close>×</button></header><div class="cp-stores"></div></section></div>
+  <div class="cp-scan-sheet" hidden>
+    <section id="cpScanDialog" role="dialog" aria-modal="true" aria-labelledby="cpScanTitle" aria-describedby="cpScanHint">
+      <div class="cp-scan-camera" aria-hidden="true"></div>
+      <div class="cp-scan-shade" aria-hidden="true"></div>
+      <div class="cp-status"><strong>10:25</strong><span>▥ 4G <b>94</b></span></div>
+      <header><button type="button" data-cp-scan-close aria-label="返回商品管理">〈</button><h2 id="cpScanTitle">扫一扫</h2></header>
+      <div class="cp-scan-target"><div class="cp-scan-frame" aria-hidden="true"><i></i></div><p id="cpScanHint">将商品条码放入框内</p></div>
+      <p class="cp-scan-footer">对准商品条码，保持清晰</p>
+    </section>
+  </div>
   <div class="cp-toast" role="status" hidden></div>
 </section>
             <section class="order-reviews-page" id="orderReviewsPage" aria-label="评价管理" hidden>
@@ -2604,6 +2639,209 @@
 
           <button class="city-order-service" id="cityOrderServiceButton" type="button" aria-label="联系客服" hidden>☏</button>
         </section>
+        <section id="cityOrderNewPage" class="onw-page" aria-label="订单管理（新）" hidden>
+  <div class="onw-list-scroll" id="onwListScroll" role="region" tabindex="0" aria-label="订单筛选和列表，可上下滚动">
+    <form class="onw-filters" id="onwFilters" aria-label="订单筛选">
+      <div class="onw-filter-main">
+        <label class="onw-field"><span>门店：</span><select name="store" id="onwStore"><option value="">请选择</option></select></label>
+        <label class="onw-field"><span>订单来源：</span><select name="channel"><option value="">请选择</option><option>淘宝闪购</option><option>美团外卖</option></select></label>
+        <label class="onw-field"><span>平台订单号：</span><input name="platformOrderNo" placeholder="请输入三方订单号" /></label>
+        <div class="onw-filter-actions"><button class="onw-button onw-outline" type="reset">重置</button><button class="onw-button onw-primary" type="submit">查询</button><button class="onw-expand" id="onwExpand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="onwAdvanced">⌄</button></div>
+      </div>
+      <div class="onw-filter-advanced" id="onwAdvanced" hidden>
+        <label class="onw-field"><span>平台小号：</span><input name="platformSequence" placeholder="请输入平台小号" /></label>
+        <label class="onw-field"><span>是否退款：</span><select name="refunded"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>
+        <label class="onw-field"><span>配送类型：</span><select name="delivery"><option value="">请选择</option><option>配送</option><option>自提</option></select></label>
+        <label class="onw-field"><span>订单状态：</span><select name="status"><option value="">请选择</option><option>新订单</option><option value="已接单">待拣货</option><option value="已备货">待配送</option><option>待自提</option><option>配送中</option><option>异常单</option><option>已完成</option><option>已取消</option></select></label>
+        <label class="onw-field"><span>手机号：</span><input name="phone" placeholder="请输入收货人手机号" /></label>
+        <label class="onw-field"><span>商品：</span><input name="product" id="onwProductSearch" placeholder="请输入商品编码/名称/条码" /></label>
+        <label class="onw-field"><span>商品分类：</span><select name="category" id="onwCategory"><option value="">请选择</option></select></label>
+        <div class="onw-field onw-date-field"><label class="onw-type-label"><select name="timeField" aria-label="时间类型"><option value="created">下单时间</option><option value="accepted">接单时间</option><option value="completed">完成时间</option><option value="cancelled">取消时间</option></select><span>：</span></label><div class="onw-range onw-date-range"><input type="datetime-local" name="start" aria-label="开始时间" /><span>—</span><input type="datetime-local" name="end" aria-label="结束时间" /><select name="datePreset" id="onwDatePreset" aria-label="快捷日期"><option value="">日期</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">近7天</option><option value="month">近30天</option></select></div></div>
+        <div class="onw-field onw-income-field"><label class="onw-type-label"><select name="amountField" aria-label="金额类型"><option value="expectedIncome">预计收入</option><option value="paid">顾客实付</option><option value="total">订单合计</option></select><span>：</span></label><div class="onw-range onw-income-range"><input type="number" name="incomeMin" min="0" step="0.01" placeholder="最低金额（元）" aria-label="预计收入最低金额" /><span>—</span><input type="number" name="incomeMax" min="0" step="0.01" placeholder="最高金额（元）" aria-label="预计收入最高金额" /></div></div>
+      </div>
+    </form>
+    <section class="onw-list-panel" aria-label="订单列表">
+      <div class="onw-list-toolbar">
+        <div class="onw-status-group">
+          <button class="onw-button" type="button" id="onwSelectAll" aria-pressed="false">全选</button>
+          <nav class="onw-status-tabs" id="onwStatusTabs" aria-label="订单状态"></nav>
+        </div>
+        <div class="onw-tools">
+          <button class="onw-button onw-outline" type="button" id="onwExport">订单导出</button>
+          <button class="onw-button" type="button" id="onwViewExports" aria-haspopup="dialog">查看导出</button>
+          <button class="onw-button" type="button" id="onwBatchInvoice" aria-haspopup="dialog">批量开票</button>
+        </div>
+      </div>
+      <div class="onw-orders" id="onwOrders"></div>
+    </section>
+  </div>
+  <footer class="onw-pagination"><span id="onwTotal">共 2217 条信息</span><div id="onwPages" class="onw-pages"></div><label><select id="onwPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select></label><label>跳至 <input id="onwPageJump" type="number" min="1" value="1" aria-label="订单页码" /> 页</label></footer>
+  <div id="onwFeePopover" class="onw-fee-popover" popover="manual" role="tooltip"></div>
+  <dialog class="onw-dialog" id="onwDialog" aria-labelledby="onwDialogTitle"><header><h2 id="onwDialogTitle"></h2><button type="button" data-onw-close aria-label="关闭弹窗">×</button></header><div id="onwDialogBody"></div><footer id="onwDialogFooter"></footer></dialog>
+  <div class="onw-toast" id="onwToast" role="status" hidden></div>
+</section>
+        <section id="cityRefundNewPage" class="onw-page rnw-page" aria-label="退单管理（新）" hidden>
+  <div class="onw-list-scroll" id="rnwListScroll" role="region" tabindex="0" aria-label="退单筛选和列表，可上下滚动">
+    <form id="rnwFilters" class="onw-filters" aria-label="退单筛选">
+      <div class="onw-filter-main rnw-filter-main">
+        <label class="onw-field"><span>门店：</span><select name="store" id="rnwStores"><option value="">请选择</option></select></label>
+        <label class="onw-field"><span>订单来源：</span><select name="channel"><option value="">请选择</option><option>美团闪购</option><option>淘宝闪购</option></select></label>
+        <label class="onw-field"><span>平台订单号：</span><input name="platformOrderNo" placeholder="请输入平台订单号" /></label>
+        <div class="onw-filter-actions"><button type="reset" class="onw-button onw-outline">重置</button><button type="submit" class="onw-button onw-primary">查询</button><button type="button" id="rnwExpand" class="onw-expand" aria-label="展开筛选" aria-expanded="false" aria-controls="rnwAdvanced">⌄</button></div>
+      </div>
+      <div id="rnwAdvanced" class="onw-filter-advanced rnw-filter-advanced" hidden>
+        <label class="onw-field"><span>退货类型：</span><select name="type"><option value="">请选择退货类型</option><option>部分退</option><option>整单退</option></select></label>
+        <label class="onw-field"><span>退款类型：</span><select name="refundType"><option value="">请选择退款类型</option><option>退货退款</option><option>仅退款</option></select></label>
+        <label class="onw-field"><span>退款状态：</span><select name="status"><option value="">请选择退款状态</option><option>待处理</option><option>待审核</option><option>待退货</option><option>已取消</option><option>已退款</option><option>已拒绝</option></select></label>
+        <label class="onw-field"><span>退款单号：</span><input name="refundNo" placeholder="请输入退款单号" /></label>
+        <label class="onw-field"><span>平台小号：</span><input name="platformSequence" placeholder="请输入平台小号" /></label>
+        <label class="onw-field"><span>手机号：</span><input name="phone" placeholder="请输入收货人手机号" /></label>
+        <div class="onw-field rnw-date-field">
+          <span>申请时间：</span>
+          <div class="onw-range onw-date-range">
+            <div class="rnw-date-input" data-empty>
+              <input type="datetime-local" name="start" aria-label="申请开始时间" />
+              <span class="rnw-date-clock" aria-hidden="true"></span>
+              <span class="rnw-date-hint" aria-hidden="true">开始时间</span>
+            </div>
+            <span aria-hidden="true">~</span>
+            <div class="rnw-date-input" data-empty>
+              <input type="datetime-local" name="end" aria-label="申请结束时间" />
+              <span class="rnw-date-clock" aria-hidden="true"></span>
+              <span class="rnw-date-hint" aria-hidden="true">结束时间</span>
+            </div>
+            <select name="datePreset" id="rnwDatePreset" aria-label="快捷日期"><option value="">日期</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">近7天</option><option value="month">近30天</option></select>
+          </div>
+        </div>
+      </div>
+    </form>
+    <section class="onw-list-panel" aria-label="退单列表">
+      <div class="onw-list-toolbar">
+        <nav id="rnwStatusTabs" class="onw-status-tabs" aria-label="退单状态"></nav>
+        <div class="onw-tools"><button id="rnwExport" class="onw-button onw-outline" type="button">退单导出</button><button id="rnwViewExports" class="onw-button" type="button">查看导出</button></div>
+      </div>
+      <div id="rnwOrders" class="onw-orders"></div>
+    </section>
+  </div>
+  <footer class="onw-pagination"><div id="rnwPages" class="onw-pages"></div><label><select id="rnwSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select></label><label>跳至 <input id="rnwJump" type="number" min="1" value="1" aria-label="退单页码" /> 页</label></footer>
+  <div id="rnwFeePopover" class="onw-fee-popover" popover="auto" role="group" aria-label="退回费用明细"></div>
+  <dialog id="rnwDialog" class="onw-dialog rnw-dialog" aria-labelledby="rnwDialogTitle"><header><h2 id="rnwDialogTitle"></h2><button type="button" data-rnw-close aria-label="关闭弹窗">×</button></header><div id="rnwDialogBody"></div><footer id="rnwDialogFooter"></footer></dialog>
+  <div id="rnwToast" class="onw-toast" role="status" hidden></div>
+</section>
+        <section id="jpyOrderPage" class="jpo-page" aria-label="jpy 订单管理" hidden>
+  <form id="jpoFilters" class="jpo-filters" aria-label="jpy订单筛选">
+    <div class="jpo-filter-main">
+      <label class="jpo-field"><span>订单序号：</span><input name="sequence" placeholder="请输入订单序号" /></label>
+      <label class="jpo-field"><span>订单筛选：</span><span class="jpo-search-pair"><select aria-label="订单筛选类型"><option>渠道订单号</option></select><input name="channelNo" placeholder="请输入完整单号或至少四位尾号" /></span></label>
+      <label class="jpo-field"><span>渠道：</span><select name="channel"><option value="">请选择渠道/订单来源</option><option>淘宝闪购</option><option>美团外卖</option></select></label>
+      <div class="jpo-filter-actions"><button class="jpo-button jpo-outline" type="reset">重置</button><button class="jpo-button jpo-primary" type="submit">查询</button><button id="jpoExpand" class="jpo-expand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="jpoAdvanced">⌄</button></div>
+    </div>
+    <div id="jpoAdvanced" class="jpo-filter-advanced" hidden>
+      <label class="jpo-field jpo-date-field"><span>下单时间：</span><span class="jpo-range"><input type="datetime-local" name="start" value="2026-11-14T00:00" aria-label="开始日期" /><span>—</span><input type="datetime-local" name="end" value="2026-11-20T23:59:59" step="1" aria-label="结束日期" /></span></label>
+      <label class="jpo-field jpo-store-field"><span>门店名称：</span><input name="store" list="jpoStores" placeholder="请输入店群名称、门店名称/编码、店铺名称/编码" /><datalist id="jpoStores"></datalist></label>
+      <label class="jpo-field"><span>商品筛选：</span><span class="jpo-search-pair"><select aria-label="商品筛选类型"><option>商品名称</option></select><input name="product" placeholder="请输入商品名称" /></span></label>
+      <label class="jpo-field"><span>是否预订单：</span><select name="reserved"><option value="">请选择是否预订单</option><option value="yes">是</option><option value="no">否</option></select></label>
+      <label class="jpo-field"><span>手机号：</span><input name="phone" placeholder="请输入下单/收货手机号" /></label>
+      <label class="jpo-field"><span>订单状态：</span><select name="status"><option value="">请选择订单状态</option><option>新订单</option><option value="已接单">待备货</option><option value="已备货">待配送</option><option>待自提</option><option>配送中</option><option>异常单</option><option>已完成</option><option>已取消</option></select></label>
+    </div>
+  </form>
+  <section class="jpo-list-panel" aria-label="jpy订单列表">
+    <nav id="jpoStatusTabs" class="jpo-status-tabs" aria-label="订单状态"></nav>
+    <div class="jpo-list-toolbar">
+      <div class="jpo-tools"><button id="jpoSelectAll" class="jpo-button" type="button" aria-pressed="false">全选</button><span id="jpoSelectionCount" hidden></span><div class="jpo-menu-wrap"><button id="jpoBatch" class="jpo-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="jpoBatchMenu">批量操作 ⌄</button><div id="jpoBatchMenu" class="jpo-menu" role="menu" hidden><button role="menuitem" type="button" data-jpo-batch="ready">备货完成</button><button role="menuitem" type="button" data-jpo-batch="cancel">取消订单</button></div></div></div>
+      <button id="jpoExport" class="jpo-button jpo-outline" type="button">订单导出</button>
+    </div>
+    <div id="jpoOrders" class="jpo-orders"></div>
+    <footer class="jpo-pagination"><span id="jpoTotal"></span><div id="jpoPages" class="jpo-pages"></div><select id="jpoPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="jpoPageJump" type="number" min="1" value="1" aria-label="jpy订单页码" /> 页</label></footer>
+  </section>
+  <section id="jpoDetailView" class="jpd-page" aria-label="订单详情" hidden></section>
+  <dialog id="jpoDialog" class="jpo-dialog" aria-labelledby="jpoDialogTitle"><header><h2 id="jpoDialogTitle"></h2><button type="button" data-jpo-close aria-label="关闭弹窗">×</button></header><div id="jpoDialogBody"></div><footer id="jpoDialogFooter"></footer></dialog>
+  <div id="jpoToast" class="jpo-toast" role="status" hidden></div>
+</section>
+        <section id="jpyRefundPage" class="jrf-page" aria-label="jpy 退单管理" hidden>
+  <form id="jrfFilters" class="jrf-filters" aria-label="jpy退单筛选">
+    <div class="jrf-filter-main">
+      <label class="jrf-field"><span>订单序号：</span><input name="sequence" placeholder="请输入订单序号" /></label>
+      <label class="jrf-field"><span>退单筛选：</span><span class="jrf-search-pair"><select aria-label="退单筛选类型"><option>订单ID</option></select><input name="orderId" placeholder="请输入订单ID" /></span></label>
+      <label class="jrf-field"><span>门店名称：</span><input name="store" list="jrfStores" placeholder="请输入店群名称、门店名称/编码、店铺名称/编码" /><datalist id="jrfStores"></datalist></label>
+      <div class="jrf-filter-actions"><button class="jrf-button jrf-outline" type="reset">重置</button><button class="jrf-button jrf-primary" type="submit">查询</button><button class="jrf-expand" id="jrfExpand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="jrfAdvanced">⌄</button></div>
+    </div>
+    <div id="jrfAdvanced" class="jrf-filter-advanced" hidden>
+      <label class="jrf-field"><span>商品筛选：</span><span class="jrf-search-pair"><select aria-label="商品筛选类型"><option>商品名称</option></select><input name="product" placeholder="请输入商品名称" /></span></label>
+      <label class="jrf-field"><span>渠道：</span><select name="channel"><option value="">请选择渠道/退单来源</option><option>美团闪购</option><option>淘宝闪购</option></select></label>
+      <label class="jrf-field"><span>退单类型：</span><select name="type"><option value="">请选择退单类型</option><option>部分退</option><option>整单退</option></select></label>
+      <label class="jrf-field jrf-date-field"><span>退单时间：</span><span class="jrf-range"><input type="datetime-local" name="start" aria-label="开始日期" /><span>—</span><input type="datetime-local" name="end" aria-label="结束日期" /></span></label>
+      <label class="jrf-field"><span>退款类型：</span><select name="refundType"><option value="">请选择退款类型</option><option>退款单</option></select></label>
+      <label class="jrf-field"><span>退单状态：</span><select name="status"><option value="">全部</option><option>待处理</option><option>已取消</option><option>已完成</option><option>已拒绝</option></select></label>
+    </div>
+  </form>
+  <section class="jrf-list-panel" aria-label="jpy退单列表">
+    <nav id="jrfStatusTabs" class="jrf-status-tabs" aria-label="退单状态"></nav>
+    <div class="jrf-list-toolbar"><div class="jrf-tools"><button id="jrfSelectAll" class="jrf-button" type="button" aria-pressed="false">全选</button><span id="jrfSelectionCount" hidden></span></div><div class="jrf-tools"><button id="jrfExport" type="button" class="jrf-button jrf-outline">退单导出</button><button id="jrfBatch" type="button" class="jrf-button">批量操作</button></div></div>
+    <div id="jrfOrders" class="jrf-orders"></div>
+    <footer class="jrf-pagination"><span id="jrfTotal"></span><div id="jrfPages" class="jrf-pages"></div><select id="jrfSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="jrfJump" type="number" min="1" value="1" aria-label="jpy退单页码" /> 页</label></footer>
+  </section>
+  <dialog id="jrfDialog" class="jrf-dialog" aria-labelledby="jrfDialogTitle"><header><h2 id="jrfDialogTitle"></h2><button type="button" data-jrf-close aria-label="关闭弹窗">×</button></header><div id="jrfDialogBody"></div><footer id="jrfDialogFooter"></footer></dialog>
+  <div id="jrfToast" class="jrf-toast" role="status" hidden></div>
+</section>
+        <section id="qnhOrderPage" class="qno-page" aria-label="qnh 订单管理" hidden>
+  <div id="qnoListView">
+    <nav id="qnoViewTabs" class="qno-status-tabs qno-view-tabs" aria-label="订单视图"><button class="active" type="button" data-qno-view="orders">订单列表</button><button type="button" data-qno-view="lines">订单明细</button></nav>
+    <form id="qnoFilters" class="qno-filters" aria-label="qnh订单筛选">
+      <div class="qno-filter-main">
+        <label class="qno-field"><span>订单号：</span><input name="orderNo" placeholder="请输入至少四位数字尾号查询" /></label>
+        <label class="qno-field"><span>渠道：</span><select name="channel"><option value="">请选择</option><option>饿了么</option><option>美团闪购</option></select></label>
+        <label class="qno-field"><span>门店：</span><select id="qnoStore" name="store"><option value="">请选择</option></select></label>
+        <div class="qno-filter-actions"><button class="qno-button qno-outline" type="reset">重置</button><button class="qno-button qno-primary" type="submit">查询</button><button id="qnoExpand" class="qno-expand" type="button" aria-label="展开筛选" aria-controls="qnoAdvanced" aria-expanded="false">⌄</button></div>
+      </div>
+      <div id="qnoAdvanced" class="qno-filter-advanced" hidden>
+        <label class="qno-field"><span>商品名称：</span><input name="product" placeholder="如输入数字或字母至少输入2位" /></label>
+        <label class="qno-field"><span>是否预订单：</span><select name="reserved"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>
+        <label class="qno-field"><span>订单标识：</span><select name="tag" id="qnoTagFilter"><option value="">请选择</option></select></label>
+        <label class="qno-field qno-date-field"><span>下单时间：</span><span class="qno-range"><input name="start" type="date" value="2026-11-14" aria-label="开始日期" /><span>—</span><input name="end" type="date" value="2026-11-20" aria-label="结束日期" /></span></label>
+        <label class="qno-field"><span>顾客姓名：</span><input name="customer" placeholder="请输入" /></label>
+        <label class="qno-field qno-address-field"><span>顾客收货地址：</span><input name="address" placeholder="请输入" /></label>
+        <label class="qno-field"><span>配送类型：</span><select name="deliveryType"><option value="">请选择</option><option>平台配送</option></select></label>
+        <label class="qno-field"><span>骑手牵牛花账号：</span><input name="riderAccount" placeholder="请输入骑手牵牛花账号" /></label>
+        <label class="qno-field"><span>核销状态：</span><select name="verified"><option value="">请选择</option><option>未核销</option><option>已核销</option></select></label>
+        <label class="qno-field"><span>配送状态：</span><select name="deliveryState"><option value="">请选择</option><option>等待分配骑手</option><option>待骑手接单</option><option>骑手已接单</option><option>骑手已到店</option><option>骑手已取货</option></select></label>
+      </div>
+    </form>
+    <div class="qno-overview"><span>预计收入金额 <strong id="qnoIncome">¥86938.55</strong></span><span>用户实付金额 <strong id="qnoPaid">¥84595.29</strong></span><button id="qnoExport" class="qno-button qno-outline" type="button">导出</button></div>
+    <section class="qno-list-panel" aria-label="qnh订单列表"><nav id="qnoStatusTabs" class="qno-status-tabs" aria-label="订单状态"></nav><div id="qnoOrders" class="qno-orders"></div><footer class="qno-pagination"><span id="qnoTotal"></span><div id="qnoPages" class="qno-pages"></div><select id="qnoSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="qnoJump" type="number" min="1" value="1" aria-label="qnh订单页码" /> 页</label></footer></section>
+  </div>
+  <section id="qnoDetailView" class="qnd-page" aria-label="qnh订单详情" hidden></section>
+  <dialog id="qnoDialog" class="qno-dialog" aria-labelledby="qnoDialogTitle"><header><h2 id="qnoDialogTitle"></h2><button type="button" data-qno-close aria-label="关闭弹窗">×</button></header><div id="qnoDialogBody"></div><footer id="qnoDialogFooter"></footer></dialog>
+  <div id="qnoToast" class="qno-toast" role="status" hidden></div>
+</section>
+        <section id="qnhRefundPage" class="qrf-page" aria-label="qnh 退单管理" hidden>
+  <form id="qrfFilters" class="qrf-filters" aria-label="退单筛选">
+    <div class="qrf-filter-main">
+      <label class="qrf-field"><span>订单号：</span><input name="orderNo" placeholder="请输入至少四位数字尾号查询" /></label>
+      <label class="qrf-field"><span>渠道：</span><select name="channel"><option value="">请选择</option><option>饿了么</option><option>美团闪购</option></select></label>
+      <label class="qrf-field"><span>门店：</span><select name="store" id="qrfStore"><option value="">请选择</option></select></label>
+      <div class="qrf-filter-actions"><button class="qrf-button qrf-outline" type="reset">重置</button><button class="qrf-button qrf-primary" type="submit">查询</button><button class="qrf-expand" id="qrfExpand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="qrfAdvanced">⌄</button></div>
+    </div>
+    <div id="qrfAdvanced" class="qrf-filter-advanced" hidden>
+      <label class="qrf-field qrf-date-field"><span>申请时间：</span><span class="qrf-range"><input type="date" name="start" value="2026-11-18" aria-label="开始日期" /><span>—</span><input type="date" name="end" value="2026-11-24" aria-label="结束日期" /></span></label>
+      <label class="qrf-field"><span>退单类型：</span><select name="type"><option value="">请选择</option><option>仅退款-部分退</option><option>仅退款-整单退</option></select></label>
+      <label class="qrf-field"><span>退单标识：</span><select name="tag"><option value="">请选择</option></select></label>
+      <label class="qrf-field"><span>核销状态：</span><select name="verified"><option value="">请选择</option><option>核销成功</option><option>无需核销</option><option>未核销</option></select></label>
+      <label class="qrf-field"><span>售后发起方：</span><select name="initiator"><option value="">请选择</option><option>顾客</option><option>未知</option></select></label>
+      <label class="qrf-field"><span>商品名称：</span><input name="product" placeholder="如输入数字或字母至少输入2位" /></label>
+      <label class="qrf-field qrf-code-field"><span>ERP编码：</span><input name="erp" placeholder="最多输入50个ERP编码，可用逗号、顿号、空格或换行分隔" /></label>
+      <label class="qrf-field qrf-code-field"><span>条形码：</span><input name="barcode" placeholder="最多输入50个条形码，可用逗号、顿号、空格或换行分隔" /></label>
+    </div>
+  </form>
+  <section class="qrf-list-panel" aria-label="退单列表">
+    <div class="qrf-list-toolbar"><h1>退单列表</h1><button id="qrfExport" type="button" class="qrf-button qrf-outline">导出</button></div>
+    <nav id="qrfStatusTabs" class="qrf-status-tabs" aria-label="退单状态"></nav>
+    <div id="qrfOrders" class="qrf-orders"></div>
+    <footer class="qrf-pagination"><span id="qrfTotal"></span><div id="qrfPages" class="qrf-pages"></div><select id="qrfSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="qrfJump" type="number" min="1" value="1" aria-label="退单页码" /> 页</label></footer>
+  </section>
+  <dialog id="qrfDialog" class="qrf-dialog" aria-labelledby="qrfDialogTitle"><header><h2 id="qrfDialogTitle"></h2><button type="button" data-qrf-close aria-label="关闭弹窗">×</button></header><div id="qrfDialogBody"></div><footer><button type="button" class="qrf-button" data-qrf-close>关闭</button></footer></dialog>
+  <div id="qrfToast" class="qrf-toast" role="status" hidden></div>
+</section>
 
         <section class="heatmap-page" id="heatmapPage" hidden>
           <div class="heatmap-filters">
@@ -4982,7 +5220,7 @@
 
     <script src="./js/数据/商品目录.js?v=20260817-3"></script>
     <script src="./js/核心/状态与DOM引用.js?v=20260907-3"></script>
-    <script src="./js/同城App/功能应用/IM消息数据.js"></script>
+    <script src="./js/同城App/功能应用/IM消息数据.js?v=20261127-im-refund-3"></script>
     <script src="./js/PC页面/同城商品管理/图片库数据.js"></script>
     <script src="./js/PC页面/同城生活/同城生活数据.js"></script>
     <script src="./js/核心/通用UI.js"></script>
@@ -4991,9 +5229,9 @@
     <script src="./assets/vendor/html2canvas-1.4.1.min.js"></script>
     <script src="./js/同城App/同城App手机预览.js?v=20261114-screenshot-ellipsis"></script>
     <script src="./js/同城App/功能应用/三方订单.js"></script>
-    <script src="./js/同城App/功能应用/IM消息.js"></script>
+    <script src="./js/同城App/功能应用/IM消息.js?v=20261127-im-refund-3"></script>
     <script src="./js/同城App/功能应用/同城商品档案.js?v=20260907-3"></script>
-    <script src="./js/同城App/功能应用/同城商品.js?v=20261030-6"></script>
+    <script src="./js/同城App/功能应用/同城商品.js?v=20261123-camera-scan"></script>
     <script src="./js/核心/页面路由.js?v=20261110-sales-1"></script>
     <script src="./js/PC页面/同城报表/同城商品缺勤报表.js"></script>
     <script src="./js/PC页面/同城报表/同城商品缺货报表.js"></script>
@@ -5026,6 +5264,18 @@
     <script src="./js/PC页面/同城报表/同城销售总览.js?v=20261110-1"></script>
     <script src="./js/PC页面/同城商品管理/同城商品.js?v=20261112-9"></script>
     <script src="./js/PC页面/同城商品管理/同城商品创建.js?v=20261114-dou-title"></script>
+    <script src="./js/数据/订单管理新数据.js?v=20261123-income-10"></script>
+    <script src="./js/PC页面/同城订单新.js?v=20261127-sticky-status"></script>
+    <script src="./js/数据/jpy订单数据.js"></script>
+    <script src="./js/PC页面/jpy订单详情.js"></script>
+    <script src="./js/PC页面/jpy订单管理.js"></script>
+    <script src="./js/数据/qnh订单数据.js"></script>
+    <script src="./js/PC页面/qnh订单管理.js"></script>
+    <script src="./js/数据/qnh退单数据.js"></script>
+    <script src="./js/PC页面/qnh退单管理.js"></script>
+    <script src="./js/数据/jpy退单数据.js"></script>
+    <script src="./js/PC页面/jpy退单管理.js"></script>
+    <script src="./js/PC页面/同城退单新.js?v=20261127-sticky-status"></script>
     <script src="./js/核心/页面会话恢复.js?v=20261106-5"></script>
     <script src="./js/同城App/功能应用/同城商品监控.js?v=20261117-monitor-rank-dropdown"></script>
     <script src="./js/同城App/同城App页签.js?v=20261113-product-monitor"></script>

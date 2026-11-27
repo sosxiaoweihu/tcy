@@ -1,0 +1,30 @@
+<section id="jpyOrderPage" class="jpo-page" aria-label="jpy 订单管理" hidden>
+  <form id="jpoFilters" class="jpo-filters" aria-label="jpy订单筛选">
+    <div class="jpo-filter-main">
+      <label class="jpo-field"><span>订单序号：</span><input name="sequence" placeholder="请输入订单序号" /></label>
+      <label class="jpo-field"><span>订单筛选：</span><span class="jpo-search-pair"><select aria-label="订单筛选类型"><option>渠道订单号</option></select><input name="channelNo" placeholder="请输入完整单号或至少四位尾号" /></span></label>
+      <label class="jpo-field"><span>渠道：</span><select name="channel"><option value="">请选择渠道/订单来源</option><option>淘宝闪购</option><option>美团外卖</option></select></label>
+      <div class="jpo-filter-actions"><button class="jpo-button jpo-outline" type="reset">重置</button><button class="jpo-button jpo-primary" type="submit">查询</button><button id="jpoExpand" class="jpo-expand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="jpoAdvanced">⌄</button></div>
+    </div>
+    <div id="jpoAdvanced" class="jpo-filter-advanced" hidden>
+      <label class="jpo-field jpo-date-field"><span>下单时间：</span><span class="jpo-range"><input type="datetime-local" name="start" value="2026-11-14T00:00" aria-label="开始日期" /><span>—</span><input type="datetime-local" name="end" value="2026-11-20T23:59:59" step="1" aria-label="结束日期" /></span></label>
+      <label class="jpo-field jpo-store-field"><span>门店名称：</span><input name="store" list="jpoStores" placeholder="请输入店群名称、门店名称/编码、店铺名称/编码" /><datalist id="jpoStores"></datalist></label>
+      <label class="jpo-field"><span>商品筛选：</span><span class="jpo-search-pair"><select aria-label="商品筛选类型"><option>商品名称</option></select><input name="product" placeholder="请输入商品名称" /></span></label>
+      <label class="jpo-field"><span>是否预订单：</span><select name="reserved"><option value="">请选择是否预订单</option><option value="yes">是</option><option value="no">否</option></select></label>
+      <label class="jpo-field"><span>手机号：</span><input name="phone" placeholder="请输入下单/收货手机号" /></label>
+      <label class="jpo-field"><span>订单状态：</span><select name="status"><option value="">请选择订单状态</option><option>新订单</option><option value="已接单">待备货</option><option value="已备货">待配送</option><option>待自提</option><option>配送中</option><option>异常单</option><option>已完成</option><option>已取消</option></select></label>
+    </div>
+  </form>
+  <section class="jpo-list-panel" aria-label="jpy订单列表">
+    <nav id="jpoStatusTabs" class="jpo-status-tabs" aria-label="订单状态"></nav>
+    <div class="jpo-list-toolbar">
+      <div class="jpo-tools"><button id="jpoSelectAll" class="jpo-button" type="button" aria-pressed="false">全选</button><span id="jpoSelectionCount" hidden></span><div class="jpo-menu-wrap"><button id="jpoBatch" class="jpo-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="jpoBatchMenu">批量操作 ⌄</button><div id="jpoBatchMenu" class="jpo-menu" role="menu" hidden><button role="menuitem" type="button" data-jpo-batch="ready">备货完成</button><button role="menuitem" type="button" data-jpo-batch="cancel">取消订单</button></div></div></div>
+      <button id="jpoExport" class="jpo-button jpo-outline" type="button">订单导出</button>
+    </div>
+    <div id="jpoOrders" class="jpo-orders"></div>
+    <footer class="jpo-pagination"><span id="jpoTotal"></span><div id="jpoPages" class="jpo-pages"></div><select id="jpoPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="jpoPageJump" type="number" min="1" value="1" aria-label="jpy订单页码" /> 页</label></footer>
+  </section>
+  <section id="jpoDetailView" class="jpd-page" aria-label="订单详情" hidden></section>
+  <dialog id="jpoDialog" class="jpo-dialog" aria-labelledby="jpoDialogTitle"><header><h2 id="jpoDialogTitle"></h2><button type="button" data-jpo-close aria-label="关闭弹窗">×</button></header><div id="jpoDialogBody"></div><footer id="jpoDialogFooter"></footer></dialog>
+  <div id="jpoToast" class="jpo-toast" role="status" hidden></div>
+</section>

@@ -49,7 +49,7 @@ function getImChannelColor(channel) {
 
 function renderImConversationList() {
   const visibleConversations = getVisibleImConversations();
-  const pendingCount = imConversations.filter((conversation) => conversation.pending).length;
+  const pendingCount = imConversations.filter((conversation) => conversation.date === "今天" && conversation.pending).length;
   imPendingBadge.textContent = pendingCount;
   imPendingBadge.hidden = pendingCount === 0;
   const isPendingTab = activeImTab === "pending";
@@ -86,6 +86,28 @@ function renderImConversationList() {
   }).join("");
 }
 
+function renderImRefundCard(message) {
+  const { product, image, appliedAt, status, refundNo, amount, quantity } = message.refund;
+  return `
+    <div class="im-refund-heading">
+      <p class="im-refund-title">${escapeImText(message.text)}</p>
+      <span class="im-refund-status" title="退单状态">${escapeImText(status)}</span>
+    </div>
+    <div class="im-refund-product">
+      <span class="im-refund-product-image" role="img" aria-label="${escapeImText(product)}" style="background-image:url('${escapeImText(image)}')"></span>
+      <div class="im-refund-product-copy">
+        <strong>${escapeImText(product)}</strong>
+        <span><time>${escapeImText(appliedAt)}</time> 申请退款</span>
+        <div class="im-refund-amount"><b>¥${escapeImText(amount)}</b><span>共${escapeImText(quantity)}件</span></div>
+      </div>
+    </div>
+    <div class="im-refund-footer">
+      <span class="im-refund-number">退单号：${escapeImText(refundNo)}</span>
+      <button class="im-refund-action" type="button" data-im-refund-action>立即处理</button>
+    </div>
+  `;
+}
+
 function renderImMessageThread(conversation) {
   imMessageThread.innerHTML = conversation.messages.map((message, index) => {
     const time = index === 0 || conversation.messages[index - 1].time !== message.time
@@ -93,16 +115,20 @@ function renderImMessageThread(conversation) {
       : "";
     const senderName = message.sender === "merchant" ? "商" : getImChannelMark(conversation.channel);
     const senderStyle = message.sender === "merchant" ? "" : ` style="background:${getImChannelColor(conversation.channel)}"`;
-    const messageContent = message.image
+    const messageContent = message.refund ? renderImRefundCard(message) : message.image
       ? `<img class="im-message-image" src="${message.image}" alt="图片消息" />${message.text && message.text !== "[图片]" ? `<span>${escapeImText(message.text)}</span>` : ""}`
       : escapeImText(message.text);
     return `${time}<div class="im-message-row ${message.sender}">
       <span${senderStyle}>${escapeImText(senderName)}</span>
-      <div class="im-message-bubble">${messageContent}</div>
+      <div class="im-message-bubble${message.refund ? " im-refund-card" : ""}">${messageContent}</div>
     </div>`;
   }).join("");
   imMessageThread.scrollTop = imMessageThread.scrollHeight;
 }
+
+imMessageThread.addEventListener("click", (event) => {
+  if (event.target.closest("[data-im-refund-action]")) showToast("退款处理功能演示");
+});
 
 function openImConversation(conversationId) {
   const conversation = imConversations.find((item) => item.id === conversationId);

@@ -171,6 +171,12 @@ function renderCategories() {
 }
 
 function renderPageTabs() {
+  document.getElementById("cityRefundNewPage").hidden = activePage !== "退单管理（新）";
+  document.getElementById("jpyRefundPage").hidden = activePage !== "jpy / 退单管理";
+  document.getElementById("qnhRefundPage").hidden = activePage !== "qnh / 退单管理";
+  document.getElementById("qnhOrderPage").hidden = activePage !== "qnh / 订单管理";
+  document.getElementById("jpyOrderPage").hidden = activePage !== "jpy / 订单管理";
+  document.getElementById("cityOrderNewPage").hidden = activePage !== "订单管理（新）";
   document.getElementById("cityCatalogPage").hidden = activePage !== "同城商品";
   document.getElementById("salesOverviewPage").hidden = activePage !== "同城销售总览";
   document.getElementById("absenceReport2Page").hidden = activePage !== "同城缺勤报表2";

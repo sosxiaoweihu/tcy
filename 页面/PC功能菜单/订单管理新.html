@@ -1,0 +1,41 @@
+<section id="cityOrderNewPage" class="onw-page" aria-label="订单管理（新）" hidden>
+  <div class="onw-list-scroll" id="onwListScroll" role="region" tabindex="0" aria-label="订单筛选和列表，可上下滚动">
+    <form class="onw-filters" id="onwFilters" aria-label="订单筛选">
+      <div class="onw-filter-main">
+        <label class="onw-field"><span>门店：</span><select name="store" id="onwStore"><option value="">请选择</option></select></label>
+        <label class="onw-field"><span>订单来源：</span><select name="channel"><option value="">请选择</option><option>淘宝闪购</option><option>美团外卖</option></select></label>
+        <label class="onw-field"><span>平台订单号：</span><input name="platformOrderNo" placeholder="请输入三方订单号" /></label>
+        <div class="onw-filter-actions"><button class="onw-button onw-outline" type="reset">重置</button><button class="onw-button onw-primary" type="submit">查询</button><button class="onw-expand" id="onwExpand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="onwAdvanced">⌄</button></div>
+      </div>
+      <div class="onw-filter-advanced" id="onwAdvanced" hidden>
+        <label class="onw-field"><span>平台小号：</span><input name="platformSequence" placeholder="请输入平台小号" /></label>
+        <label class="onw-field"><span>是否退款：</span><select name="refunded"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>
+        <label class="onw-field"><span>配送类型：</span><select name="delivery"><option value="">请选择</option><option>配送</option><option>自提</option></select></label>
+        <label class="onw-field"><span>订单状态：</span><select name="status"><option value="">请选择</option><option>新订单</option><option value="已接单">待拣货</option><option value="已备货">待配送</option><option>待自提</option><option>配送中</option><option>异常单</option><option>已完成</option><option>已取消</option></select></label>
+        <label class="onw-field"><span>手机号：</span><input name="phone" placeholder="请输入收货人手机号" /></label>
+        <label class="onw-field"><span>商品：</span><input name="product" id="onwProductSearch" placeholder="请输入商品编码/名称/条码" /></label>
+        <label class="onw-field"><span>商品分类：</span><select name="category" id="onwCategory"><option value="">请选择</option></select></label>
+        <div class="onw-field onw-date-field"><label class="onw-type-label"><select name="timeField" aria-label="时间类型"><option value="created">下单时间</option><option value="accepted">接单时间</option><option value="completed">完成时间</option><option value="cancelled">取消时间</option></select><span>：</span></label><div class="onw-range onw-date-range"><input type="datetime-local" name="start" aria-label="开始时间" /><span>—</span><input type="datetime-local" name="end" aria-label="结束时间" /><select name="datePreset" id="onwDatePreset" aria-label="快捷日期"><option value="">日期</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">近7天</option><option value="month">近30天</option></select></div></div>
+        <div class="onw-field onw-income-field"><label class="onw-type-label"><select name="amountField" aria-label="金额类型"><option value="expectedIncome">预计收入</option><option value="paid">顾客实付</option><option value="total">订单合计</option></select><span>：</span></label><div class="onw-range onw-income-range"><input type="number" name="incomeMin" min="0" step="0.01" placeholder="最低金额（元）" aria-label="预计收入最低金额" /><span>—</span><input type="number" name="incomeMax" min="0" step="0.01" placeholder="最高金额（元）" aria-label="预计收入最高金额" /></div></div>
+      </div>
+    </form>
+    <section class="onw-list-panel" aria-label="订单列表">
+      <div class="onw-list-toolbar">
+        <div class="onw-status-group">
+          <button class="onw-button" type="button" id="onwSelectAll" aria-pressed="false">全选</button>
+          <nav class="onw-status-tabs" id="onwStatusTabs" aria-label="订单状态"></nav>
+        </div>
+        <div class="onw-tools">
+          <button class="onw-button onw-outline" type="button" id="onwExport">订单导出</button>
+          <button class="onw-button" type="button" id="onwViewExports" aria-haspopup="dialog">查看导出</button>
+          <button class="onw-button" type="button" id="onwBatchInvoice" aria-haspopup="dialog">批量开票</button>
+        </div>
+      </div>
+      <div class="onw-orders" id="onwOrders"></div>
+    </section>
+  </div>
+  <footer class="onw-pagination"><span id="onwTotal">共 2217 条信息</span><div id="onwPages" class="onw-pages"></div><label><select id="onwPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select></label><label>跳至 <input id="onwPageJump" type="number" min="1" value="1" aria-label="订单页码" /> 页</label></footer>
+  <div id="onwFeePopover" class="onw-fee-popover" popover="manual" role="tooltip"></div>
+  <dialog class="onw-dialog" id="onwDialog" aria-labelledby="onwDialogTitle"><header><h2 id="onwDialogTitle"></h2><button type="button" data-onw-close aria-label="关闭弹窗">×</button></header><div id="onwDialogBody"></div><footer id="onwDialogFooter"></footer></dialog>
+  <div class="onw-toast" id="onwToast" role="status" hidden></div>
+</section>

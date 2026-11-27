@@ -1,0 +1,26 @@
+<section id="jpyRefundPage" class="jrf-page" aria-label="jpy 退单管理" hidden>
+  <form id="jrfFilters" class="jrf-filters" aria-label="jpy退单筛选">
+    <div class="jrf-filter-main">
+      <label class="jrf-field"><span>订单序号：</span><input name="sequence" placeholder="请输入订单序号" /></label>
+      <label class="jrf-field"><span>退单筛选：</span><span class="jrf-search-pair"><select aria-label="退单筛选类型"><option>订单ID</option></select><input name="orderId" placeholder="请输入订单ID" /></span></label>
+      <label class="jrf-field"><span>门店名称：</span><input name="store" list="jrfStores" placeholder="请输入店群名称、门店名称/编码、店铺名称/编码" /><datalist id="jrfStores"></datalist></label>
+      <div class="jrf-filter-actions"><button class="jrf-button jrf-outline" type="reset">重置</button><button class="jrf-button jrf-primary" type="submit">查询</button><button class="jrf-expand" id="jrfExpand" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="jrfAdvanced">⌄</button></div>
+    </div>
+    <div id="jrfAdvanced" class="jrf-filter-advanced" hidden>
+      <label class="jrf-field"><span>商品筛选：</span><span class="jrf-search-pair"><select aria-label="商品筛选类型"><option>商品名称</option></select><input name="product" placeholder="请输入商品名称" /></span></label>
+      <label class="jrf-field"><span>渠道：</span><select name="channel"><option value="">请选择渠道/退单来源</option><option>美团闪购</option><option>淘宝闪购</option></select></label>
+      <label class="jrf-field"><span>退单类型：</span><select name="type"><option value="">请选择退单类型</option><option>部分退</option><option>整单退</option></select></label>
+      <label class="jrf-field jrf-date-field"><span>退单时间：</span><span class="jrf-range"><input type="datetime-local" name="start" aria-label="开始日期" /><span>—</span><input type="datetime-local" name="end" aria-label="结束日期" /></span></label>
+      <label class="jrf-field"><span>退款类型：</span><select name="refundType"><option value="">请选择退款类型</option><option>退款单</option></select></label>
+      <label class="jrf-field"><span>退单状态：</span><select name="status"><option value="">全部</option><option>待处理</option><option>已取消</option><option>已完成</option><option>已拒绝</option></select></label>
+    </div>
+  </form>
+  <section class="jrf-list-panel" aria-label="jpy退单列表">
+    <nav id="jrfStatusTabs" class="jrf-status-tabs" aria-label="退单状态"></nav>
+    <div class="jrf-list-toolbar"><div class="jrf-tools"><button id="jrfSelectAll" class="jrf-button" type="button" aria-pressed="false">全选</button><span id="jrfSelectionCount" hidden></span></div><div class="jrf-tools"><button id="jrfExport" type="button" class="jrf-button jrf-outline">退单导出</button><button id="jrfBatch" type="button" class="jrf-button">批量操作</button></div></div>
+    <div id="jrfOrders" class="jrf-orders"></div>
+    <footer class="jrf-pagination"><span id="jrfTotal"></span><div id="jrfPages" class="jrf-pages"></div><select id="jrfSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><label>跳至 <input id="jrfJump" type="number" min="1" value="1" aria-label="jpy退单页码" /> 页</label></footer>
+  </section>
+  <dialog id="jrfDialog" class="jrf-dialog" aria-labelledby="jrfDialogTitle"><header><h2 id="jrfDialogTitle"></h2><button type="button" data-jrf-close aria-label="关闭弹窗">×</button></header><div id="jrfDialogBody"></div><footer id="jrfDialogFooter"></footer></dialog>
+  <div id="jrfToast" class="jrf-toast" role="status" hidden></div>
+</section>

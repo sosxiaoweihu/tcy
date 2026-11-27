@@ -35,6 +35,17 @@ document.querySelector(".side-nav").addEventListener("click", (event) => {
   switchModule(target.dataset.nav);
 });
 
+document.getElementById("jpyMenu").addEventListener("click", (event) => {
+  const target = event.target.closest("[data-page]");
+  if (target) openConstructionPage(target.dataset.page);
+});
+
+document.getElementById("qnhMenu").addEventListener("click", (event) => {
+  const target = event.target.closest("[data-page]");
+  if (!target) return;
+  openConstructionPage(target.dataset.page);
+});
+
 tongchengMenu.addEventListener("click", (event) => {
   const target = event.target.closest("[data-page]");
   if (!target) return;

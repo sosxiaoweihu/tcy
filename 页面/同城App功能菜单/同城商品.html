@@ -1,6 +1,6 @@
 <section class="city-products-page" id="cityProductsPage" aria-label="商品管理" hidden>
   <header class="cp-top"><div class="cp-status"><strong>10:25</strong><span>▥ 4G <b>94</b></span></div><div class="cp-title"><button type="button" data-cp-back aria-label="返回全部工具">〈</button><button type="button" class="cp-search-close" data-cp-search-close aria-label="关闭搜索结果" hidden>×</button><h1>商品管理</h1></div></header>
-  <form class="cp-search" role="search"><span aria-hidden="true"></span><input aria-label="商品编码、条码或名称" placeholder="请输入商品编码/条码/名称"><button type="submit">搜索</button></form>
+  <form class="cp-search" role="search"><span aria-hidden="true"></span><input aria-label="商品编码、条码或名称" placeholder="请输入商品编码/条码/名称"><button class="cp-scan-trigger" type="button" data-cp-scan aria-label="扫一扫" aria-haspopup="dialog" aria-controls="cpScanDialog"><i class="cp-scan-icon" aria-hidden="true"></i></button><button type="submit">搜索</button></form>
   <nav class="cp-tabs" aria-label="商品状态"></nav>
   <div class="cp-main"><nav class="cp-categories" aria-label="商品分类"></nav><section class="cp-content"><header><strong id="cpCategoryTitle">水果类</strong><button type="button" data-cp-batch>批量管理</button></header><div class="cp-list"></div></section></div>
   <div class="cp-batch" hidden><label><input type="checkbox" data-cp-all>全选</label><span data-cp-selected aria-live="polite">已选0件</span><div class="cp-batch-buttons"><button type="button" data-cp-batch-action="up">批量上架</button><button type="button" data-cp-batch-action="down">批量下架</button><button type="button" data-cp-batch-action="pause">临时下架</button></div></div>
@@ -17,5 +17,15 @@
     <footer class="cp-detail-footer"><button type="button" data-cp-detail-cancel>取消</button></footer>
   </section>
   <div class="cp-sheet" hidden><button class="cp-mask" type="button" aria-label="关闭门店选择"></button><section role="dialog" aria-modal="true" aria-label="选择门店"><header><strong>选择门店</strong><button type="button" data-cp-close>×</button></header><div class="cp-stores"></div></section></div>
+  <div class="cp-scan-sheet" hidden>
+    <section id="cpScanDialog" role="dialog" aria-modal="true" aria-labelledby="cpScanTitle" aria-describedby="cpScanHint">
+      <div class="cp-scan-camera" aria-hidden="true"></div>
+      <div class="cp-scan-shade" aria-hidden="true"></div>
+      <div class="cp-status"><strong>10:25</strong><span>▥ 4G <b>94</b></span></div>
+      <header><button type="button" data-cp-scan-close aria-label="返回商品管理">〈</button><h2 id="cpScanTitle">扫一扫</h2></header>
+      <div class="cp-scan-target"><div class="cp-scan-frame" aria-hidden="true"><i></i></div><p id="cpScanHint">将商品条码放入框内</p></div>
+      <p class="cp-scan-footer">对准商品条码，保持清晰</p>
+    </section>
+  </div>
   <div class="cp-toast" role="status" hidden></div>
 </section>

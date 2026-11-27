@@ -1,0 +1,70 @@
+/* 复用订单管理（新）的基础组件，仅补充退单业务布局。 */
+.app-shell:has(#cityRefundNewPage:not([hidden])){height:100dvh;min-height:0;overflow:hidden}
+.app-shell:has(#cityRefundNewPage:not([hidden]))>.sidebar{min-height:0;overflow-y:auto}
+.main:has(>#cityRefundNewPage:not([hidden])){height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.main:has(>#cityRefundNewPage:not([hidden]))>.topbar,.main:has(>#cityRefundNewPage:not([hidden]))>.page-tabs{flex:none}
+.rnw-page .rnw-filter-main{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rnw-page .onw-field{grid-template-columns:88px minmax(0,1fr)}
+.rnw-page .rnw-filter-advanced{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rnw-page .rnw-filter-advanced>.onw-field{grid-column:auto;grid-row:auto}
+.rnw-page .rnw-filter-advanced>.rnw-date-field{grid-column:span 2}
+.rnw-date-field>.onw-range{text-align:left;white-space:normal}
+.rnw-date-field .onw-date-range{max-width:640px;gap:4px}
+.rnw-date-field .onw-date-range select{width:72px}
+.rnw-date-input{position:relative;flex:1;min-width:0}
+.rnw-date-field .rnw-date-input input{display:block;width:100%;min-width:0;padding:0 6px 0 28px}
+.rnw-date-input input::-webkit-calendar-picker-indicator{position:absolute;inset:0 auto 0 0;width:28px;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.rnw-date-input[data-empty]:not(:focus-within) input::-webkit-calendar-picker-indicator{width:100%}
+.rnw-date-input[data-empty]:not(:focus-within) input{color:transparent}
+.rnw-date-clock,.rnw-date-hint{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}
+.rnw-date-clock{left:9px;width:12px;height:12px;border:1px solid currentColor;border-radius:50%;color:var(--color-text-secondary)}
+.rnw-date-clock::after{content:"";position:absolute;left:4px;top:2px;width:4px;height:4px;border-left:1px solid currentColor;border-bottom:1px solid currentColor}
+.rnw-date-hint{display:none;left:28px;white-space:nowrap;color:var(--color-text-placeholder)}
+.rnw-date-input[data-empty]:not(:focus-within) .rnw-date-hint{display:block}
+.rnw-card .onw-card-state{gap:12px}
+.rnw-card .onw-card-state>strong{padding-right:12px;margin-right:0}
+.rnw-card .onw-card-content{padding-bottom:0}
+.rnw-aftersale{display:flex;gap:8px 32px;flex-wrap:wrap;line-height:1.7;color:var(--color-text-secondary);padding:12px 0}
+.rnw-aftersale strong{font-weight:500;color:var(--color-text-primary)}
+.rnw-card .onw-customer{padding-bottom:12px;border-bottom:1px solid #eaecf0}
+.rnw-card .onw-notice{margin:0 0 12px}
+.rnw-card .onw-summary{border-top:1px solid #eaecf0}
+.rnw-card .onw-paid strong{color:var(--color-danger)}
+.rnw-card .onw-summary [data-rnw-toggle]{color:var(--color-text-secondary)}
+.rnw-card .onw-summary [data-rnw-toggle]:hover{color:var(--color-text-primary)}
+.rnw-detail{padding:0 var(--spacing-lg);container-type:inline-size}
+.rnw-detail:not([hidden]){padding-bottom:12px}
+.rnw-detail-money{display:grid;gap:var(--spacing-sm);padding:var(--spacing-md) 0 var(--spacing-lg);color:var(--color-text-secondary);font-size:var(--font-size-secondary)}
+.rnw-detail-money-row{display:grid;grid-template-columns:minmax(136px,1fr) minmax(192px,1fr) repeat(2,minmax(132px,1fr)) minmax(176px,1fr);gap:var(--spacing-sm) var(--spacing-md)}
+.rnw-detail-money-row>span,.rnw-fee-trigger{display:inline-flex;align-items:baseline;gap:var(--spacing-xs);white-space:nowrap;line-height:22px}
+.rnw-detail-money .rnw-fee-trigger{justify-self:start;border:0;padding:0;background:transparent;color:inherit;font:inherit;line-height:22px;text-align:left}
+@container (width < 816px){
+  .rnw-detail-money-row{grid-template-columns:repeat(auto-fill,minmax(min(192px,100%),1fr))}
+}
+.rnw-detail-money b{font-size:var(--font-size-body);font-weight:500;color:var(--color-text-primary);font-variant-numeric:tabular-nums}
+.rnw-product-table .onw-product-name{font-weight:400}
+.rnw-product-table td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.rnw-product-table th:nth-child(n+4),.rnw-product-table td:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+.rnw-product-table th:nth-child(5),.rnw-product-table td:nth-child(5){text-align:center}
+.rnw-product-table td:nth-child(6){white-space:nowrap}
+.rnw-product-code{font-size:var(--font-size-secondary)!important}
+/* 直接复用用户截图内的商品缩略图，保留原图，仅通过视窗裁切显示。 */
+.rnw-product-thumb{position:relative;display:block;width:56px;height:56px;overflow:hidden;background:var(--color-bg-card);border-radius:var(--radius-sm)}
+.rnw-product-thumb img{position:absolute;width:1607px;height:295px;max-width:none;left:-32px;object-fit:fill}
+.rnw-product-thumb-0 img{top:-121px}
+.rnw-product-thumb-1 img{top:-214px}
+.rnw-meta{display:flex;align-items:center;flex-wrap:wrap;min-height:32px;gap:8px 24px;line-height:1.8}
+.rnw-meta>span{flex:none;white-space:nowrap}
+.rnw-meta .rnw-order-link:hover{text-decoration:underline}
+.rnw-meta-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.rnw-meta-actions .onw-button{color:var(--color-text-secondary);border-color:var(--color-border-default);background:var(--color-bg-card)}
+.rnw-meta-actions .onw-button:hover{color:var(--color-text-primary);border-color:var(--color-text-placeholder);background:var(--color-bg-page)}
+.rnw-card .onw-card-timeline{margin:16px 0}
+.rnw-dialog{width:680px}
+.rnw-dialog .onw-trace-list{margin:12px 0}
+@media(max-width:1199px){
+  .rnw-page .rnw-filter-main{grid-template-columns:repeat(2,minmax(0,1fr)) 154px}
+  .rnw-page .rnw-filter-advanced{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rnw-page .rnw-filter-advanced>.onw-field{grid-column:auto}
+  .rnw-page .rnw-filter-advanced>.rnw-date-field{grid-column:1/-1}
+}
