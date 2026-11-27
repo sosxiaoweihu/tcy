@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>同城商品管理 Design System v0.1</title>
     <link rel="stylesheet" href="./styles/tokens.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261127-sticky-status" />
+    <link rel="stylesheet" href="./styles.css?v=20261127-im-refund-states" />
   </head>
   <body>
     <div class="app-shell">
@@ -641,7 +641,7 @@
               <div class="im-app-main">
                 <section class="im-conversation-view" id="imConversationView">
                   <nav class="im-tabs" aria-label="消息分类">
-                    <button class="active" type="button" data-im-tab="pending">今日待回复 <span id="imPendingBadge">4</span></button>
+                    <button class="active" type="button" data-im-tab="pending">今日待回复 <span id="imPendingBadge">7</span></button>
                     <button type="button" data-im-tab="all">全部消息</button>
                   </nav>
                   <div class="im-channel-row">
@@ -652,13 +652,14 @@
                         <option>京东秒送</option>
                         <option>美团外卖</option>
                         <option>饿了么</option>
+                        <option>淘宝闪购</option>
                         <option>抖店</option>
                       </select>
                     </label>
                     <label class="im-unreplied-toggle"><input id="imTodayUnrepliedFilter" type="checkbox" checked /><span>仅看今日未回复</span></label>
                   </div>
                   <div class="im-list-summary">
-                    <strong id="imConversationCount">4个会话待回复</strong>
+                    <strong id="imConversationCount">7个会话待回复</strong>
                     <span>按最新消息排序</span>
                   </div>
                   <div class="im-conversation-list" id="imConversationList"></div>
@@ -5220,7 +5221,7 @@
 
     <script src="./js/数据/商品目录.js?v=20260817-3"></script>
     <script src="./js/核心/状态与DOM引用.js?v=20260907-3"></script>
-    <script src="./js/同城App/功能应用/IM消息数据.js?v=20261127-im-refund-3"></script>
+    <script src="./js/同城App/功能应用/IM消息数据.js?v=20261127-im-refund-title"></script>
     <script src="./js/PC页面/同城商品管理/图片库数据.js"></script>
     <script src="./js/PC页面/同城生活/同城生活数据.js"></script>
     <script src="./js/核心/通用UI.js"></script>
@@ -5229,7 +5230,7 @@
     <script src="./assets/vendor/html2canvas-1.4.1.min.js"></script>
     <script src="./js/同城App/同城App手机预览.js?v=20261114-screenshot-ellipsis"></script>
     <script src="./js/同城App/功能应用/三方订单.js"></script>
-    <script src="./js/同城App/功能应用/IM消息.js?v=20261127-im-refund-3"></script>
+    <script src="./js/同城App/功能应用/IM消息.js?v=20261127-im-refund-states"></script>
     <script src="./js/同城App/功能应用/同城商品档案.js?v=20260907-3"></script>
     <script src="./js/同城App/功能应用/同城商品.js?v=20261123-camera-scan"></script>
     <script src="./js/核心/页面路由.js?v=20261110-sales-1"></script>

@@ -122,8 +122,27 @@
       ['同城商品档案列表',async()=>tool('#openProductRecord')],
       ['同城商品档案详情',async()=>click('[data-product-record-product]')],
       ['评价列表含星级及图片',async()=>tool('#openOrderReviews')],
-      ['IM消息列表',async()=>tool('#openImMessage')],
-      ['IM会话详情',async()=>click('[data-im-conversation]')],
+      ['IM消息列表', async () => {
+        await tool('#openImMessage');
+        const first = $('#imConversationList .im-conversation-item');
+        if (first?.dataset.imConversation !== 'im-taobao-refund' ||
+            $('#imConversationList').children.length !== 7 ||
+            $('#imPendingBadge').textContent !== '7') throw new Error('首屏待回复样例未正确显示');
+      }],
+      ['IM会话详情', async () => click('[data-im-conversation="im-001"]')],
+      ['淘宝闪购首屏退款卡片', async () => {
+        click('#imBackButton');
+        click('[data-im-conversation="im-taobao-refund"]');
+        const cards = [...doc.querySelectorAll('.im-refund-card')];
+        const statuses = ['待处理', '退款成功', '已取消'];
+        if (cards.length !== statuses.length || cards.some((card, index) =>
+          card.querySelector('.im-refund-title')?.textContent !== '我申请了退款，麻烦尽快通过' ||
+          card.querySelector('.im-refund-status')?.textContent !== statuses[index] ||
+          Boolean(card.querySelector('[data-im-refund-action]')) !== (index === 0)
+        ) || !cards[0].querySelector('.im-refund-number')?.textContent.includes('3000043811271514')) {
+          throw new Error('淘宝闪购的三种退款卡片的标题、状态或处理按钮有误');
+        }
+      }],
       ['饿了么顾客退款卡片', async () => {
         click('#imBackButton');
         click('[data-im-tab="all"]');
@@ -131,7 +150,7 @@
         $('#imChannelFilter').dispatchEvent(new app.Event('change'));
         click('[data-im-conversation="im-ele-refund"]');
         const card = $('.im-refund-card');
-        if (!card.textContent.includes('¥36.70') || !card.textContent.includes('共2件') ||
+        if (card.querySelector('.im-refund-number + .im-refund-amount')?.textContent !== '退款总金额 ¥36.70 共 2 件' ||
             card.querySelector('.im-refund-status')?.textContent !== '待处理' ||
             !card.querySelector('.im-refund-number')?.textContent.includes('3000043810271341') ||
             !card.querySelector('[data-im-refund-action]')) throw new Error('退款卡片内容不完整');
@@ -157,7 +176,7 @@
           if(Math.abs(width-rect.width*2)>3||Math.abs(height-rect.height*2)>3)throw new Error(`尺寸异常：${width}×${height}，目标${rect.width}×${rect.height}`);
           if(height/width<1.8||height/width>2.4)throw new Error('截图包含手机外内容或被截断');
           const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
-          if (name === '饿了么顾客退款卡片') {
+          if (name === '饿了么顾客退款卡片' || name === '淘宝闪购首屏退款卡片') {
             const thumb = $('.im-refund-product-image').getBoundingClientRect();
             const sample = ctx.getImageData(
               Math.round((thumb.left - rect.left + thumb.width * 0.2) * 2),

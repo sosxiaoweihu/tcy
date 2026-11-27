@@ -1,4 +1,57 @@
+const imRefundDemoText = "我申请了退款，麻烦尽快通过";
+const imRefundDemoProduct = {
+  product: "青岛白啤4.1度500ml*3",
+  image: "./assets/im/refund-product.png"
+};
+
 const imConversations = [
+  {
+    id: "im-taobao-refund",
+    channel: "淘宝闪购",
+    customerName: "赵女士",
+    order: null,
+    orderShortNo: "216",
+    stores: ["家得福海棠店"],
+    time: "15:18",
+    date: "今天",
+    pending: true,
+    unread: 1,
+    messages: [{
+      sender: "customer",
+      time: "今天 15:14",
+      text: imRefundDemoText,
+      refund: {
+        ...imRefundDemoProduct,
+        appliedAt: "今天 15:14",
+        status: "待处理",
+        refundNo: "3000043811271514",
+        amount: "36.70",
+        quantity: 2
+      }
+    }, {
+      sender: "customer",
+      time: "今天 15:16",
+      text: imRefundDemoText,
+      refund: {
+        ...imRefundDemoProduct,
+        status: "退款成功",
+        refundNo: "3000043811271516",
+        amount: "18.35",
+        quantity: 1
+      }
+    }, {
+      sender: "customer",
+      time: "今天 15:18",
+      text: imRefundDemoText,
+      refund: {
+        ...imRefundDemoProduct,
+        status: "已取消",
+        refundNo: "3000043811271518",
+        amount: "36.70",
+        quantity: 2
+      }
+    }]
+  },
   {
     id: "im-001",
     channel: "美团外卖",
@@ -15,6 +68,21 @@ const imConversations = [
     messages: [
       { sender: "customer", text: "您好，请问这个牛奶是今天生产的吗？", time: "今天 15:04" },
       { sender: "customer", text: "如果日期新鲜的话麻烦尽快配送，谢谢。", time: "今天 15:06" }
+    ]
+  },
+  {
+    id: "im-taobao-delivery",
+    channel: "淘宝闪购",
+    customerName: "刘先生",
+    order: { orderNo: "400975620959916611", createdTime: "今天 14:50", paidAmount: "32.90" },
+    orderShortNo: "97",
+    stores: ["家得福海棠店"],
+    time: "14:56",
+    date: "今天",
+    pending: true,
+    unread: 1,
+    messages: [
+      { sender: "customer", text: "您好，送到后放门口就行，谢谢。", time: "今天 14:56" }
     ]
   },
   {
@@ -49,6 +117,20 @@ const imConversations = [
     unread: 1,
     messages: [
       { sender: "customer", text: "刚才下单选错口味了，可以帮我换成无糖的吗？", time: "今天 13:52" }
+    ]
+  },
+  {
+    id: "im-meituan-stock",
+    channel: "美团外卖",
+    customerName: "吴女士",
+    order: null,
+    stores: ["家得福海棠店"],
+    time: "12:40",
+    date: "今天",
+    pending: true,
+    unread: 1,
+    messages: [
+      { sender: "customer", text: "请问这款草莓还有货吗？想买两盒。", time: "今天 12:40" }
     ]
   },
   {
@@ -141,10 +223,9 @@ const imConversations = [
     messages: [{
       sender: "customer",
       time: "10月27日 13:41",
-      text: "我申请了退款，麻烦尽快通过",
+      text: imRefundDemoText,
       refund: {
-        product: "青岛白啤4.1度500ml*3",
-        image: "./assets/im/refund-product.png",
+        ...imRefundDemoProduct,
         appliedAt: "10-27 13:41",
         status: "待处理",
         refundNo: "3000043810271341",

@@ -32,7 +32,8 @@ function syncImStoreAccess() {
 function getImChannelMark(channel) {
   return {
     京东秒送: "京",
-    饿了么: "饿",
+    饿了么: "淘",
+    淘宝闪购: "淘",
     美团外卖: "美",
     抖店: "抖"
   }[channel] || "渠";
@@ -41,7 +42,8 @@ function getImChannelMark(channel) {
 function getImChannelColor(channel) {
   return {
     京东秒送: "#e94c4c",
-    饿了么: "#169fe6",
+    饿了么: "#ff7215",
+    淘宝闪购: "#ff7215",
     美团外卖: "#f3a91f",
     抖店: "#303642"
   }[channel] || "#5aa8ff";
@@ -87,23 +89,27 @@ function renderImConversationList() {
 }
 
 function renderImRefundCard(message) {
-  const { product, image, appliedAt, status, refundNo, amount, quantity } = message.refund;
+  const { product, image, status, refundNo, amount, quantity } = message.refund;
+  const action = status === "待处理"
+    ? '<button class="im-refund-action" type="button" data-im-refund-action>立即处理</button>'
+    : "";
   return `
     <div class="im-refund-heading">
       <p class="im-refund-title">${escapeImText(message.text)}</p>
-      <span class="im-refund-status" title="退单状态">${escapeImText(status)}</span>
+      <span class="im-refund-status" data-refund-status="${escapeImText(status)}" title="退单状态">${escapeImText(status)}</span>
     </div>
     <div class="im-refund-product">
       <span class="im-refund-product-image" role="img" aria-label="${escapeImText(product)}" style="background-image:url('${escapeImText(image)}')"></span>
       <div class="im-refund-product-copy">
         <strong>${escapeImText(product)}</strong>
-        <span><time>${escapeImText(appliedAt)}</time> 申请退款</span>
-        <div class="im-refund-amount"><b>¥${escapeImText(amount)}</b><span>共${escapeImText(quantity)}件</span></div>
       </div>
     </div>
     <div class="im-refund-footer">
-      <span class="im-refund-number">退单号：${escapeImText(refundNo)}</span>
-      <button class="im-refund-action" type="button" data-im-refund-action>立即处理</button>
+      <div class="im-refund-summary">
+        <span class="im-refund-number">退单号：${escapeImText(refundNo)}</span>
+        <div class="im-refund-amount"><span>退款总金额</span> <b>¥${escapeImText(amount)}</b> <span>共 ${escapeImText(quantity)} 件</span></div>
+      </div>
+      ${action}
     </div>
   `;
 }
