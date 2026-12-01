@@ -170,8 +170,11 @@ function openNewRefundManagementPage(shouldAddTab=true){
       <header class="onw-card-header"><div class="onw-card-heading"><strong class="onw-sequence">#${o.seq} 退</strong><span class="onw-channel ${o.channel==='美团闪购'?'meituan':''}" aria-label="${o.channel}">${o.channel==='美团闪购'?'美':'淘'}</span><span class="onw-store-code onw-muted" aria-label="门店编码 ${esc(o.storeCode)}">${esc(o.storeCode)}</span><strong>${esc(o.store)}</strong><span class="onw-tag">${esc(o.type.split('-')[0])}-${esc(o.aftersaleType)}</span></div><div class="onw-card-state"><strong>${esc(o.status)}</strong><button type="button" class="onw-link" data-rnw-detail="${o.id}" aria-haspopup="dialog">退单详情 <span aria-hidden="true">›</span></button></div></header>
       <div class="onw-card-layout"><div class="onw-card-main">
         <div class="onw-card-content"><div class="onw-customer"><span class="onw-muted">顾客</span><strong>${esc(o.customer)}</strong><span>${esc(o.phone)}</span><span class="onw-address">${esc(o.address)}</span></div>
-          <div class="rnw-aftersale"><span>售后发起方：<strong>${esc(o.initiator)}</strong></span><span>申请原因：<strong>${esc(o.reason)}</strong></span></div>
-          ${o.note?`<div class="onw-notice"><i aria-hidden="true">i</i><span>售后备注：${esc(o.note)}</span></div>`:''}
+          <div class="rnw-aftersale">
+            <span>售后发起方：<strong>${esc(o.initiator)}</strong></span>
+            <span>申请原因：<strong>${esc(o.reason)}</strong></span>
+            ${o.note?`<span>售后备注：${esc(o.note)}</span>`:''}
+          </div>
           <div class="onw-summary"><span>退款商品 <strong>${o.kinds}</strong> 种 / 共 <strong>${o.quantity}</strong> 件 / 总重量 ${esc(o.weight)}</span><span class="onw-paid">退款给顾客金额：<strong>${money(o.paid)}</strong></span><button type="button" class="onw-link" data-rnw-toggle="${o.id}" aria-expanded="${open}" aria-controls="rnwDetail${o.id}">${open?'收起明细 ⌃':'展示明细 ⌄'}</button></div>
         </div>
         <section class="rnw-detail" id="rnwDetail${o.id}" aria-label="退单${o.id}商品明细" ${open?'':'hidden'}>${open?detail(o):''}</section>

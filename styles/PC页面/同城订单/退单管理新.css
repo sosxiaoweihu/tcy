@@ -24,10 +24,21 @@
 .rnw-card .onw-card-state{gap:12px}
 .rnw-card .onw-card-state>strong{padding-right:12px;margin-right:0}
 .rnw-card .onw-card-content{padding-bottom:0}
-.rnw-aftersale{display:flex;gap:8px 32px;flex-wrap:wrap;line-height:1.7;color:var(--color-text-secondary);padding:12px 0}
+.rnw-aftersale {
+  display: grid;
+  grid-template-columns: max-content fit-content(40%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 32px;
+  margin: var(--spacing-xs) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-selected-row);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
 .rnw-aftersale strong{font-weight:500;color:var(--color-text-primary)}
 .rnw-card .onw-customer{padding-bottom:12px;border-bottom:1px solid #eaecf0}
-.rnw-card .onw-notice{margin:0 0 12px}
 .rnw-card .onw-summary{border-top:1px solid #eaecf0}
 .rnw-card .onw-paid strong{color:var(--color-danger)}
 .rnw-card .onw-summary [data-rnw-toggle]{color:var(--color-text-secondary)}
