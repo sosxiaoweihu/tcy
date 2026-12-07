@@ -1,4 +1,8 @@
 function openConstructionPage(pageName, shouldAddTab = true) {
+  if (pageName === "同城参数配置") { openCityParametersPage(shouldAddTab); return; }
+  if (pageName === "同城换货单") { openCityExchangePage(shouldAddTab); return; }
+  if (pageName === "订单预警") { openOrderWarningPage(shouldAddTab); return; }
+  if (pageName === "退单管理") { openRefundManagementPage(shouldAddTab); return; }
   if (pageName === "退单管理（新）") { openNewRefundManagementPage(shouldAddTab); return; }
   if (pageName === "jpy / 退单管理") { openJpyRefundPage(shouldAddTab); return; }
   if (pageName === "qnh / 退单管理") { openQnhRefundPage(shouldAddTab); return; }

@@ -100,6 +100,10 @@ function closeTab(pageName) {
 }
 
 function switchModule(moduleName) {
+  if (moduleName !== "同城") document.getElementById("cityParametersPage").hidden = true;
+  if (moduleName !== "同城") document.getElementById("cityExchangePage").hidden = true;
+  if (moduleName !== "同城") document.getElementById("cityOrderWarningPage").hidden = true;
+  if (moduleName !== "同城") document.getElementById("cityRefundPage").hidden = true;
   if (moduleName !== "同城") document.getElementById("cityRefundNewPage").hidden = true;
   document.getElementById("jpyRefundPage").hidden = true;
   document.getElementById("qnhRefundPage").hidden = true;

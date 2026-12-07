@@ -171,6 +171,10 @@ function renderCategories() {
 }
 
 function renderPageTabs() {
+  document.getElementById("cityParametersPage").hidden = activePage !== "同城参数配置";
+  document.getElementById("cityExchangePage").hidden = activePage !== "同城换货单";
+  document.getElementById("cityOrderWarningPage").hidden = activePage !== "订单预警";
+  document.getElementById("cityRefundPage").hidden = activePage !== "退单管理";
   document.getElementById("cityRefundNewPage").hidden = activePage !== "退单管理（新）";
   document.getElementById("jpyRefundPage").hidden = activePage !== "jpy / 退单管理";
   document.getElementById("qnhRefundPage").hidden = activePage !== "qnh / 退单管理";

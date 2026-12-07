@@ -1,0 +1,89 @@
+<section id="cityExchangePage" class="onw-page city-exchange-page" aria-label="同城换货单" hidden>
+  <form class="onw-filters city-exchange-filters" aria-label="换货单筛选">
+    <div class="onw-field city-exchange-store-field">
+      <span id="cityExchangeStoresLabel">门店名称：</span>
+      <details class="city-exchange-stores">
+        <summary aria-labelledby="cityExchangeStoresLabel cityExchangeStoresValue">
+          <span id="cityExchangeStoresValue">蚌埠万隆店</span>
+        </summary>
+        <div class="city-exchange-store-options" role="group" aria-labelledby="cityExchangeStoresLabel"></div>
+      </details>
+    </div>
+    <label class="onw-field city-exchange-order-field">
+      <span>渠道订单号：</span>
+      <input type="search" name="orderNo" maxlength="50" placeholder="请输入渠道订单号" />
+    </label>
+    <label class="onw-field">
+      <span>渠道名称：</span>
+      <select name="channel">
+        <option value="">请选择</option>
+        <option value="淘宝闪购">淘宝闪购</option>
+        <option value="美团外卖">美团外卖</option>
+        <option value="京东到家">京东到家</option>
+        <option value="抖店">抖店</option>
+      </select>
+    </label>
+    <div class="city-exchange-filter-actions">
+      <button type="reset" class="onw-button onw-outline">重置</button>
+      <button type="submit" class="onw-button onw-primary">查询</button>
+      <button id="cityExchangeExpand" type="button" class="onw-expand" aria-label="展开筛选"
+        aria-expanded="false" aria-controls="cityExchangeAdvanced">⌄</button>
+    </div>
+    <div id="cityExchangeAdvanced" class="city-exchange-advanced" hidden>
+      <label class="onw-field">
+        <span>业态名称：</span>
+        <select name="business">
+          <option value="">请选择</option>
+          <option value="大卖场">大卖场</option>
+          <option value="恺源">恺源</option>
+        </select>
+      </label>
+      <div class="onw-field city-exchange-date-field">
+        <span id="cityExchangeDatesLabel">创建日期：</span>
+        <div class="city-exchange-dates" role="group" aria-labelledby="cityExchangeDatesLabel">
+          <input type="date" name="startDate" value="2025-12-01" aria-label="开始日期" />
+          <span aria-hidden="true">~</span>
+          <input type="date" name="endDate" value="2026-12-04" aria-label="结束日期" />
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <section class="onw-list-panel city-exchange-list" aria-label="换货单列表">
+    <div class="onw-table-scroll city-exchange-scroll" role="region" aria-label="换货单列表，可横向滚动" tabindex="0">
+      <table class="onw-table city-exchange-table" aria-label="换货单列表">
+        <colgroup>
+          <col /><col /><col /><col /><col /><col /><col /><col /><col />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">业态名称</th>
+            <th scope="col">渠道名称</th>
+            <th scope="col">渠道订单号</th>
+            <th scope="col">门店信息</th>
+            <th scope="col">原商品信息</th>
+            <th scope="col">换货商品信息</th>
+            <th scope="col">换货数量</th>
+            <th scope="col">创建人</th>
+            <th scope="col">创建时间</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer class="onw-pagination" id="cityExchangePagination">
+      <nav class="onw-pages" aria-label="换货单分页">
+        <button type="button" id="cityExchangePrevious" aria-label="上一页">‹</button>
+        <span class="onw-pages" id="cityExchangePages"></span>
+        <button type="button" id="cityExchangeNext" aria-label="下一页">›</button>
+      </nav>
+      <select id="cityExchangePageSize" aria-label="每页条数">
+        <option value="5">5 条/页</option>
+        <option value="10" selected>10 条/页</option>
+        <option value="20">20 条/页</option>
+        <option value="50">50 条/页</option>
+      </select>
+      <label>前往 <input type="number" id="cityExchangePageJump" min="1" value="1" aria-label="换货单页码" /> 页</label>
+    </footer>
+  </section>
+</section>

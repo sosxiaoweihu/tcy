@@ -1,0 +1,153 @@
+.app-shell:has(#cityRefundPage:not([hidden])) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(#cityRefundPage:not([hidden])) > .sidebar {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.main:has(> #cityRefundPage:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main:has(> #cityRefundPage:not([hidden])) > :is(.topbar, .page-tabs) {
+  flex: none;
+}
+
+.legacy-refund-page .onw-field {
+  grid-template-columns: 88px minmax(0, 1fr);
+}
+
+.legacy-refund-advanced > .rnw-date-field {
+  grid-column: span 2;
+}
+
+.legacy-refund-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+}
+
+.legacy-refund-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.legacy-refund-scroll {
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.legacy-refund-page .legacy-refund-table {
+  min-width: 100%;
+}
+
+.legacy-refund-page .legacy-refund-table tr > :is(th, td) {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.legacy-refund-page .legacy-refund-table tr > :is(th, td).legacy-refund-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.legacy-refund-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-card);
+}
+
+.legacy-refund-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-table-header);
+}
+
+.legacy-refund-table tr > .legacy-refund-actions {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  box-shadow: -2px 0 0 var(--color-border-default);
+}
+
+.legacy-refund-table .onw-resize {
+  right: 0;
+}
+
+.legacy-refund-table thead .legacy-refund-actions {
+  z-index: 4;
+}
+
+.legacy-refund-table tr:hover td {
+  background: var(--color-bg-hover);
+}
+
+.legacy-refund-table .onw-link + .onw-link {
+  margin-left: var(--spacing-sm);
+}
+
+.legacy-refund-table .legacy-refund-empty {
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+.legacy-refund-page .onw-pagination {
+  padding-inline: 0;
+}
+
+.legacy-refund-page .onw-pagination select {
+  width: auto;
+}
+
+.legacy-refund-dialog {
+  width: min(640px, calc(100vw - 32px));
+}
+
+.legacy-refund-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.legacy-refund-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.legacy-refund-options input {
+  accent-color: var(--color-primary);
+}
+
+@media (max-width: 1199px) {
+  .legacy-refund-page .legacy-refund-advanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legacy-refund-page .legacy-refund-advanced > .onw-field {
+    grid-column: auto;
+  }
+
+  .legacy-refund-page .legacy-refund-advanced > .rnw-date-field {
+    grid-column: 1 / -1;
+  }
+}

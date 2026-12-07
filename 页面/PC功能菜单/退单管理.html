@@ -1,0 +1,76 @@
+<section id="cityRefundPage" class="onw-page legacy-refund-page" aria-label="退单管理" hidden>
+  <form id="legacyRefundFilters" class="onw-filters" aria-label="退单筛选">
+    <div class="onw-filter-main">
+      <label class="onw-field"><span>门店：</span><select name="store"><option value="">请选择</option></select></label>
+      <label class="onw-field"><span>订单来源：</span><select name="source"><option value="">请选择</option></select></label>
+      <label class="onw-field"><span>平台订单号：</span><input name="orderNo" type="search" placeholder="请输入平台订单号" /></label>
+      <div class="onw-filter-actions">
+        <button type="reset" class="onw-button onw-outline">重置</button>
+        <button type="submit" class="onw-button onw-primary">查询</button>
+        <button id="legacyRefundExpand" type="button" class="onw-expand" aria-label="展开筛选" aria-expanded="false" aria-controls="legacyRefundAdvanced">⌄</button>
+      </div>
+    </div>
+    <div id="legacyRefundAdvanced" class="onw-filter-advanced legacy-refund-advanced" hidden>
+      <label class="onw-field"><span>退货类型：</span><select name="returnType"><option value="">请选择退货类型</option></select></label>
+      <label class="onw-field"><span>退款类型：</span><select name="refundType"><option value="">请选择退款类型</option></select></label>
+      <label class="onw-field"><span>退款状态：</span><select name="refundStatus"><option value="">请选择退款状态</option></select></label>
+      <label class="onw-field"><span>退款单号：</span><input name="refundNo" type="search" placeholder="请输入退款单号" /></label>
+      <label class="onw-field"><span>平台小号：</span><input name="serial" type="search" placeholder="请输入平台小号" /></label>
+      <label class="onw-field"><span>手机号：</span><input name="phone" type="search" inputmode="tel" placeholder="请输入收货人手机号" /></label>
+      <div class="onw-field rnw-date-field">
+        <span>申请时间：</span>
+        <div class="onw-range onw-date-range">
+          <div class="rnw-date-input" data-empty>
+            <input type="datetime-local" name="start" aria-label="申请开始时间" />
+            <span class="rnw-date-clock" aria-hidden="true"></span>
+            <span class="rnw-date-hint" aria-hidden="true">开始时间</span>
+          </div>
+          <span aria-hidden="true">~</span>
+          <div class="rnw-date-input" data-empty>
+            <input type="datetime-local" name="end" aria-label="申请结束时间" />
+            <span class="rnw-date-clock" aria-hidden="true"></span>
+            <span class="rnw-date-hint" aria-hidden="true">结束时间</span>
+          </div>
+          <select name="datePreset" aria-label="快捷日期">
+            <option value="">日期</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">近7天</option><option value="month">近30天</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </form>
+  <section class="legacy-refund-panel" aria-label="退单列表">
+    <div class="legacy-refund-toolbar">
+      <nav class="onw-status-tabs" aria-label="退单状态">
+        <button type="button" data-legacy-refund-tab="all" class="active" aria-pressed="true">全部</button>
+        <button type="button" data-legacy-refund-tab="pending" aria-pressed="false">待审核</button>
+      </nav>
+      <div class="onw-tools">
+        <button type="button" class="onw-button onw-outline" id="legacyRefundExport">导出</button>
+        <button type="button" class="onw-button" id="legacyRefundExports" aria-haspopup="dialog">查看导出</button>
+        <button type="button" class="onw-button" id="legacyRefundOptions" aria-haspopup="dialog">选项</button>
+      </div>
+    </div>
+    <div id="legacyRefundScroll" class="onw-table-scroll legacy-refund-scroll" role="region" tabindex="0" aria-label="退单列表，可横向和纵向滚动">
+      <table id="legacyRefundTable" class="onw-table legacy-refund-table" aria-label="退单列表">
+        <colgroup></colgroup><thead></thead><tbody></tbody>
+      </table>
+    </div>
+    <footer class="onw-pagination">
+      <span id="legacyRefundTotal" aria-live="polite"></span>
+      <div id="legacyRefundPages" class="onw-pages" aria-label="退单分页"></div>
+      <select id="legacyRefundPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+      <label>前往 <input id="legacyRefundPageJump" type="number" min="1" value="1" aria-label="退单页码" /> 页</label>
+    </footer>
+  </section>
+  <dialog class="onw-dialog legacy-refund-dialog" id="legacyRefundDialog" aria-labelledby="legacyRefundDialogTitle">
+    <header>
+      <h2 id="legacyRefundDialogTitle"></h2>
+      <button type="button" data-legacy-refund-close aria-label="关闭弹窗">×</button>
+    </header>
+    <div id="legacyRefundDialogBody"></div>
+    <footer>
+      <button type="button" class="onw-button" data-legacy-refund-close>关闭</button>
+      <button type="button" class="onw-button onw-primary" id="legacyRefundConfirm" hidden>确定</button>
+    </footer>
+  </dialog>
+</section>

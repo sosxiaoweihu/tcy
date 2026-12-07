@@ -1,0 +1,92 @@
+<section id="cityParametersPage" class="onw-page city-parameters-page" aria-label="同城参数配置" hidden>
+  <form class="onw-filters city-parameters-filters" aria-label="参数筛选">
+    <label class="onw-field">
+      <span>参数编码：</span>
+      <input type="search" name="code" placeholder="请输入参数编码" />
+    </label>
+    <label class="onw-field">
+      <span>参数名称：</span>
+      <input type="search" name="keyword" placeholder="请输入参数名称" />
+    </label>
+    <div class="onw-filter-actions">
+      <button type="reset" class="onw-button onw-outline">重置</button>
+      <button type="submit" class="onw-button onw-primary">查询</button>
+    </div>
+  </form>
+
+  <section class="onw-list-panel city-parameters-list" aria-label="参数列表">
+    <div class="onw-table-scroll city-parameters-scroll" role="region" aria-label="参数列表，可横向滚动" tabindex="0">
+      <table class="onw-table city-parameters-table" aria-label="同城参数列表">
+        <colgroup><col /><col /><col /><col /><col /><col /><col /></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">参数编码</th>
+            <th scope="col">参数名称</th>
+            <th scope="col">参数值</th>
+            <th scope="col">备注</th>
+            <th scope="col">更新时间</th>
+            <th scope="col">更新人</th>
+            <th scope="col" class="city-parameters-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer class="onw-pagination">
+      <nav class="onw-pages" aria-label="参数列表分页">
+        <button type="button" id="cityParametersPrevious" aria-label="上一页">‹</button>
+        <span class="onw-pages" id="cityParametersPages"></span>
+        <button type="button" id="cityParametersNext" aria-label="下一页">›</button>
+      </nav>
+      <select id="cityParametersSize" aria-label="每页条数">
+        <option value="5">5 条/页</option>
+        <option value="10" selected>10 条/页</option>
+        <option value="20">20 条/页</option>
+        <option value="50">50 条/页</option>
+      </select>
+      <label>前往 <input type="number" id="cityParametersJump" min="1" value="1" aria-label="参数列表页码" /> 页</label>
+    </footer>
+  </section>
+
+  <dialog id="cityParameterEditDialog" class="onw-dialog city-parameters-dialog" aria-labelledby="cityParameterDialogTitle">
+    <header>
+      <h2 id="cityParameterDialogTitle">编辑参数</h2>
+      <button type="button" data-parameter-close aria-label="关闭弹窗">×</button>
+    </header>
+    <dl>
+      <dt>参数名称</dt><dd id="cityParameterDialogName"></dd>
+      <dt>备注</dt><dd id="cityParameterDialogDescription"></dd>
+    </dl>
+    <form id="cityParameterEditForm">
+      <div class="onw-field city-parameter-edit-field">
+        <label for="cityParameterEditValue">参数值：</label>
+        <div id="cityParameterEditControl"></div>
+      </div>
+      <footer>
+        <button type="button" class="onw-button" data-parameter-close>取消</button>
+        <button type="submit" class="onw-button onw-primary">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="cityParameterLogDialog" class="onw-dialog city-parameters-dialog" aria-labelledby="cityParameterLogTitle">
+    <header>
+      <h2 id="cityParameterLogTitle">操作日志</h2>
+      <button type="button" data-parameter-close aria-label="关闭弹窗">×</button>
+    </header>
+    <dl>
+      <dt>参数名称</dt><dd id="cityParameterLogName"></dd>
+    </dl>
+    <div class="onw-table-scroll city-parameter-log-scroll" role="region" aria-label="参数修改记录" tabindex="0">
+      <table class="onw-table city-parameter-log-table" aria-label="参数修改记录">
+        <colgroup><col class="city-parameter-log-user" /><col class="city-parameter-log-time" /><col /></colgroup>
+        <thead>
+          <tr><th scope="col">修改人</th><th scope="col">修改时间</th><th scope="col">修改内容</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer>
+      <button type="button" class="onw-button" data-parameter-close>关闭</button>
+    </footer>
+  </dialog>
+</section>

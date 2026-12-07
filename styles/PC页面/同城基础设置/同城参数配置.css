@@ -1,0 +1,164 @@
+.app-shell:has(#cityParametersPage:not([hidden])) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(#cityParametersPage:not([hidden])) > .sidebar {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.main:has(> #cityParametersPage:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main:has(> #cityParametersPage:not([hidden])) > :is(.topbar, .page-tabs) {
+  flex: none;
+}
+
+.city-parameters-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(224px, 350px)) 1fr;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.city-parameters-filters .onw-field {
+  grid-template-columns: 88px minmax(0, 1fr);
+}
+
+.city-parameters-filters .onw-filter-actions { width: auto; }
+
+.city-parameters-list {
+  flex: 1;
+  min-height: 0;
+  padding: var(--spacing-lg);
+}
+
+.city-parameters-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.city-parameters-list > .onw-pagination {
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+
+.city-parameters-page .city-parameters-table {
+  min-width: 0;
+}
+
+.city-parameters-page .onw-table tr > :is(th, td) { text-align: left; }
+
+.city-parameters-page .onw-table thead th {
+  background: var(--color-bg-table-header);
+  color: var(--color-text-secondary);
+}
+
+.city-parameters-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.city-parameters-page .onw-table td {
+  line-height: 1.5;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.city-parameters-table tbody tr { background: var(--color-bg-card); }
+.city-parameters-table tbody tr:hover { background: var(--color-bg-hover); }
+
+.city-parameters-table .city-parameters-actions {
+  position: sticky;
+  right: 0;
+  box-shadow: -1px 0 0 var(--color-border-default);
+}
+
+.city-parameters-table th.city-parameters-actions { z-index: 4; }
+.city-parameters-table td.city-parameters-actions { z-index: 1; background: inherit; }
+.city-parameters-table .onw-resize { right: 0; }
+
+.city-parameters-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+}
+
+.city-parameters-page .city-parameters-table tr > .city-parameters-actions { text-align: center; }
+.city-parameters-actions button + button { margin-left: var(--spacing-md); }
+.city-parameters-actions button:hover { color: var(--color-primary-hover); }
+
+.city-parameters-page .onw-table td.city-parameters-empty {
+  height: 144px;
+  padding: 0;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.city-parameters-table .city-parameters-empty span {
+  position: sticky;
+  left: 0;
+  display: block;
+  max-width: var(--city-parameters-scroll-width, 100%);
+}
+
+.city-parameters-dialog { width: 720px; }
+.city-parameters-dialog dl { grid-template-columns: 72px minmax(0, 1fr); }
+.city-parameters-dialog dd { margin: 0; overflow-wrap: anywhere; }
+
+.city-parameter-edit-field {
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0 0;
+}
+
+.city-parameter-edit-field > label { text-align: left; }
+
+.city-parameters-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.city-parameter-log-scroll { max-height: min(420px, 55vh); }
+.city-parameters-dialog .city-parameter-log-table { min-width: 460px; }
+.city-parameter-log-user { width: 96px; }
+.city-parameter-log-time { width: 184px; }
+
+.city-parameter-log-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.city-parameters-page .city-parameter-log-table td:last-child {
+  padding-block: var(--spacing-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.city-parameter-log-table .city-parameter-change {
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--spacing-xs) var(--spacing-sm);
+  margin: 0;
+}
+
+@media (max-width: 840px) {
+  .city-parameters-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .city-parameters-filters .onw-filter-actions { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .city-parameters-filters { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,83 @@
+<section id="cityOrderWarningPage" class="onw-page order-warning-page" aria-label="订单预警" hidden>
+  <div class="order-warning-tabs" role="tablist" aria-label="预警类型">
+    <button type="button" class="onw-button onw-primary" role="tab" id="orderWarningPlatformTab"
+      aria-selected="true" aria-controls="orderWarningView" data-warning-tab="platform">平台推送异常</button>
+    <button type="button" class="onw-button" role="tab" id="orderWarningAccountingTab"
+      aria-selected="false" aria-controls="orderWarningView" data-warning-tab="accounting" tabindex="-1">入账推送异常</button>
+  </div>
+  <div class="order-warning-view" id="orderWarningView" role="tabpanel" aria-labelledby="orderWarningPlatformTab">
+    <form id="orderWarningFilters" class="onw-filters" aria-label="预警筛选">
+      <div class="onw-filter-main">
+        <label class="onw-field"><span>门店：</span><select name="store"><option value="">请选择</option></select></label>
+        <label class="onw-field"><span>订单来源：</span><select name="source"><option value="">请选择</option></select></label>
+        <label class="onw-field"><span>订单类型：</span><select name="type"><option value="">请选择</option></select></label>
+        <div class="onw-filter-actions">
+          <button type="reset" class="onw-button onw-outline">重置</button>
+          <button type="submit" class="onw-button onw-primary">查询</button>
+          <button id="orderWarningExpand" type="button" class="onw-expand" aria-label="展开筛选" aria-expanded="false" aria-controls="orderWarningAdvanced">⌄</button>
+        </div>
+      </div>
+      <div id="orderWarningAdvanced" class="onw-filter-advanced order-warning-advanced" hidden>
+        <label class="onw-field"><span>平台订单号：</span><input name="orderNo" type="search" placeholder="请输入三方订单号" /></label>
+        <label class="onw-field"><span>平台小号：</span><input name="serial" type="search" placeholder="请输入三方流水号" /></label>
+        <div class="onw-field rnw-date-field">
+          <label class="onw-type-label">
+            <select name="timeField" aria-label="时间类型">
+              <option value="orderedAt">下单时间</option><option value="pushedAt">推送时间</option>
+            </select><span aria-hidden="true">：</span>
+          </label>
+          <div class="onw-range onw-date-range">
+            <div class="rnw-date-input" data-empty>
+              <input type="datetime-local" name="start" aria-label="开始时间" />
+              <span class="rnw-date-clock" aria-hidden="true"></span><span class="rnw-date-hint" aria-hidden="true">开始时间</span>
+            </div>
+            <span aria-hidden="true">~</span>
+            <div class="rnw-date-input" data-empty>
+              <input type="datetime-local" name="end" aria-label="结束时间" />
+              <span class="rnw-date-clock" aria-hidden="true"></span><span class="rnw-date-hint" aria-hidden="true">结束时间</span>
+            </div>
+            <select name="datePreset" aria-label="快捷日期">
+              <option value="">日期</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">近7天</option><option value="month">近30天</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </form>
+    <section class="onw-list-panel order-warning-panel" aria-label="预警列表">
+      <div class="order-warning-toolbar">
+        <div class="order-warning-actions">
+          <button type="button" class="onw-button onw-outline" data-order-warning-batch="repair" disabled>批量修正</button>
+          <button type="button" class="onw-button onw-outline" data-order-warning-batch="print" disabled>批量修正并打单</button>
+        </div>
+        <div class="order-warning-actions">
+          <button type="button" class="onw-button" id="orderWarningEmail" aria-haspopup="dialog">预警邮箱设置</button>
+          <button type="button" class="onw-button onw-outline" id="orderWarningExport">导出</button>
+          <button type="button" class="onw-button" id="orderWarningExports" aria-haspopup="dialog">查看导出</button>
+          <button type="button" class="onw-button" id="orderWarningOptions" aria-haspopup="dialog">选项</button>
+        </div>
+      </div>
+      <div class="onw-table-scroll order-warning-scroll" id="orderWarningScroll" role="region" tabindex="0" aria-label="预警列表，可上下和横向滚动">
+        <table class="onw-table order-warning-table" id="orderWarningTable" aria-label="订单预警列表">
+          <colgroup></colgroup><thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <footer class="onw-pagination">
+        <span id="orderWarningTotal" aria-live="polite"></span>
+        <div class="onw-pages" id="orderWarningPages" aria-label="预警分页"></div>
+        <select id="orderWarningPageSize" aria-label="每页条数"><option value="5">5 条/页</option><option value="10" selected>10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+        <label>前往 <input type="number" id="orderWarningPageJump" min="1" value="1" aria-label="预警页码" /> 页</label>
+      </footer>
+    </section>
+  </div>
+  <dialog class="onw-dialog order-warning-dialog" id="orderWarningDialog" aria-labelledby="orderWarningDialogTitle">
+    <header>
+      <h2 id="orderWarningDialogTitle"></h2>
+      <button type="button" data-order-warning-close aria-label="关闭弹窗">×</button>
+    </header>
+    <div id="orderWarningDialogBody"></div>
+    <footer>
+      <button type="button" class="onw-button" data-order-warning-close>关闭</button>
+      <button type="button" class="onw-button onw-primary" id="orderWarningConfirm" hidden>确定</button>
+    </footer>
+  </dialog>
+</section>
