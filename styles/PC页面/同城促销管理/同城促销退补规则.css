@@ -1,0 +1,40 @@
+.adjustment-page .promotion-field { grid-template-columns: 100px minmax(0, 1fr); }
+.adjustment-page .adjustment-date .promotion-date-trigger {
+  grid-template-columns: 13px minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.adjustment-page .adjustment-date .promotion-date-trigger::before {
+  content: "";
+  color: var(--color-text-placeholder);
+}
+@container (min-width: 921px) and (max-width: 1240px) {
+  .adjustment-page :is(.promotion-filter-main, .promotion-filter-fields) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr) minmax(0, .9fr);
+  }
+}
+.adjustment-page .cc-channel-badge { margin-inline: auto; }
+.adjustment-page .promotion-scroll {
+  margin-top: var(--spacing-xl);
+  max-height: max(240px, calc(100vh - 300px));
+}
+.adjustment-page .promotion-card:has(.expanded) .promotion-scroll {
+  max-height: max(240px, calc(100vh - 356px));
+}
+.adjustment-page .promotion-table { min-width: 1270px; }
+.adjustment-page .promotion-table :is(th, td) {
+  padding-inline: var(--spacing-xs);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.adjustment-page .promotion-table :is(th, td):last-child:not([colspan]) {
+  right: auto;
+  box-shadow: none;
+}
+.adjustment-page .promotion-table td:last-child:not([colspan]) { position: static; }
+.adjustment-page .promotion-table .cc-column-resize { right: 0; }
+.adjustment-page .promotion-table .cc-column-resize::before { left: 7px; }
+.adjustment-page .promotion-status[data-status="生效"]::before { background: var(--color-success); }
+.adjustment-page .promotion-page-numbers { align-items: center; }
+
+.adjustment-page .promotion-table td:is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(6), :nth-child(11)) {
+  font-family: Arial, sans-serif;
+}

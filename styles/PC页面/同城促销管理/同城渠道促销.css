@@ -1,0 +1,161 @@
+.channel-promotion-business-card {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+}
+
+.channel-promotion-business {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-xl);
+  min-height: 32px;
+}
+
+.channel-promotion-business label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.channel-promotion-business input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-primary);
+}
+
+.channel-promotion-toolbar .cc-more-menu button {
+  height: 32px;
+  padding-inline: var(--spacing-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+.channel-promotion-toolbar .cc-more-menu button:is(:hover, :focus-visible) {
+  background: var(--color-bg-hover);
+  color: var(--color-primary);
+}
+.channel-promotion-toolbar [aria-controls]::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px var(--spacing-sm);
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.channel-promotion-toolbar [aria-expanded="true"]::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+
+.channel-promotion-page .promotion-scroll {
+  max-height: max(240px, calc(100vh - 420px));
+}
+
+.channel-promotion-page .promotion-card:has(.promotion-filter-fields.expanded) .promotion-scroll {
+  max-height: max(240px, calc(100vh - 508px));
+}
+
+.channel-promotion-table {
+  min-width: 1216px;
+}
+
+.channel-promotion-table :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(7), :last-child) {
+  text-align: center;
+}
+
+.channel-promotion-table :is(th, td):is(:first-child, :nth-child(3), :nth-child(4), :nth-child(8)):not([colspan]) {
+  text-align: left;
+}
+
+.channel-promotion-table tr[data-channel-promotion-row] { cursor: pointer; }
+.channel-promotion-table tr:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+.channel-promotion-table .cc-channel-badge { margin-inline: auto; }
+
+.channel-promotion-table .channel-promotion-meta .link-button {
+  font: inherit;
+  vertical-align: baseline;
+}
+
+.channel-promotion-table .channel-promotion-meta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-secondary);
+}
+
+.channel-promotion-table .promotion-row-actions {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.channel-promotion-table .promotion-row-actions button {
+  min-height: 18px;
+}
+
+.channel-promotion-table .promotion-status[data-status="生效"]::before {
+  background: var(--color-primary);
+}
+
+.channel-promotion-task-list {
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.channel-promotion-task-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.channel-promotion-task-list small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-secondary);
+}
+
+.channel-void-upload {
+  width: min(450px, calc(100vw - 32px));
+  border-radius: 6px;
+  color: #222;
+}
+.channel-void-upload .modal-header {
+  height: 34px;
+  padding-inline: 10px 6px;
+  border: 0;
+}
+.channel-void-upload h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.channel-void-files {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 88px;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 6px 28px 18px;
+}
+.channel-void-upload .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  min-width: 60px;
+  padding: 0 8px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 400;
+}
+.channel-void-upload .btn.primary:not(:hover) { background: #376fff; border-color: #376fff; }
+.channel-void-upload .btn:not(.primary):not(:hover) { color: inherit; border-color: #ddd; }
+.channel-void-files small { font-size: var(--font-size-secondary); line-height: 18px; }
+.channel-void-files [data-upload-name] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel-void-files [role=status] { grid-column: 2 / -1; color: var(--color-text-secondary); font-size: var(--font-size-secondary); }
+.channel-void-upload .promotion-dialog-actions { justify-content: center; gap: 12px; padding: 0 0 10px; }

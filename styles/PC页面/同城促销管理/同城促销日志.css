@@ -1,0 +1,48 @@
+.promotion-log-scroll {
+  max-height: max(240px, calc(100vh - 300px));
+  margin-top: var(--spacing-xl);
+}
+
+.promotion-log-page .promotion-card:has(.promotion-filter-fields.expanded) .promotion-log-scroll {
+  max-height: max(240px, calc(100vh - 388px));
+}
+
+.promotion-log-table {
+  min-width: 1100px;
+}
+
+.promotion-log-page .promotion-log-table :is(th, td) {
+  padding-inline: var(--spacing-sm);
+  text-align: center;
+}
+
+.promotion-log-table :is(th, td):last-child:not([colspan]) {
+  right: auto;
+  box-shadow: none;
+}
+
+.promotion-log-table th:last-child {
+  z-index: 3;
+}
+
+.promotion-log-table td:last-child:not([colspan]) {
+  position: static;
+  text-align: center;
+}
+
+.promotion-log-secondary {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-secondary);
+}
+
+.promotion-log-table .promotion-status[data-status="成功"]::before {
+  background: var(--color-success);
+}
+
+.promotion-log-table .promotion-status[data-status="失败"]::before {
+  background: var(--color-danger);
+}
+
+.promotion-log-page .promotion-log-table td:is(:nth-child(5), :nth-child(6)) {
+  padding-inline: var(--spacing-xs);
+}

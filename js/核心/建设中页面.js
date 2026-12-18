@@ -1,4 +1,5 @@
 function openConstructionPage(pageName, shouldAddTab = true) {
+  if (promotionPages.has(pageName)) { openCityPromotionPage(pageName, shouldAddTab); return; }
   if (pageName === "同城参数配置") { openCityParametersPage(shouldAddTab); return; }
   if (pageName === "同城换货单") { openCityExchangePage(shouldAddTab); return; }
   if (pageName === "订单预警") { openOrderWarningPage(shouldAddTab); return; }

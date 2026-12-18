@@ -1,0 +1,61 @@
+<section class="content promotion-log-page" id="cityPromotionLogPage" hidden aria-label="同城促销日志">
+  <div class="promotion-card">
+    <form class="promotion-filters" aria-label="促销日志筛选" novalidate>
+      <div class="promotion-filter-main">
+        <label class="promotion-field"><span>促销编码：</span><input name="code" placeholder="精确查询" /></label>
+        <label class="promotion-field"><span>同步状态：</span><select name="status"><option value="">请选择</option><option>成功</option><option>失败</option></select></label>
+        <div class="promotion-field" role="group" aria-labelledby="promotionLogDateLabel">
+          <span id="promotionLogDateLabel">创建时间：</span>
+          <div class="promotion-date-control" data-date-only data-promotion-date-range="创建时间">
+            <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+            <input type="hidden" name="start" />
+            <input type="hidden" name="end" />
+          </div>
+        </div>
+        <div class="promotion-filter-actions">
+          <button class="btn outline" type="reset">重置</button>
+          <button class="btn primary" type="submit">查询</button>
+          <button class="link-button promotion-filter-toggle" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="promotionLogFilters"></button>
+        </div>
+      </div>
+      <div class="promotion-filter-fields" id="promotionLogFilters">
+        <label class="promotion-field"><span>同步类型：</span><select name="type"><option value="">请选择</option><option>创建促销</option><option>作废促销</option></select></label>
+        <label class="promotion-field"><span>门店编码：</span><input name="store" placeholder="精确查询" /></label>
+        <label class="promotion-field"><span>渠道：</span><select name="channel"><option value="">请选择</option></select></label>
+        <label class="promotion-field"><span>商品编码：</span><input name="product" placeholder="精确查询" /></label>
+      </div>
+    </form>
+
+    <div class="promotion-scroll promotion-log-scroll" role="region" aria-label="促销日志，可横向滚动" tabindex="0">
+      <table class="promotion-table promotion-log-table" aria-label="促销日志">
+        <colgroup>
+          <col style="width:80px" /><col style="width:82px" /><col style="width:86px" /><col style="width:106px" /><col style="width:146px" />
+          <col style="width:158px" /><col style="width:84px" /><col style="width:130px" /><col style="width:68px" /><col style="width:160px" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">促销编码<button type="button" class="cc-column-resize" aria-label="调整促销编码列宽"></button></th>
+            <th scope="col">任务类型<button type="button" class="cc-column-resize" aria-label="调整任务类型列宽"></button></th>
+            <th scope="col">渠道<button type="button" class="cc-column-resize" aria-label="调整渠道列宽"></button></th>
+            <th scope="col">平台促销编码<button type="button" class="cc-column-resize" aria-label="调整平台促销编码列宽"></button></th>
+            <th scope="col">门店信息<button type="button" class="cc-column-resize" aria-label="调整门店信息列宽"></button></th>
+            <th scope="col">商品信息<button type="button" class="cc-column-resize" aria-label="调整商品信息列宽"></button></th>
+            <th scope="col">同步状态<button type="button" class="cc-column-resize" aria-label="调整同步状态列宽"></button></th>
+            <th scope="col">失败原因<button type="button" class="cc-column-resize" aria-label="调整失败原因列宽"></button></th>
+            <th scope="col">操作人<button type="button" class="cc-column-resize" aria-label="调整操作人列宽"></button></th>
+            <th scope="col">创建时间</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <nav class="cc-pagination promotion-pagination" aria-label="促销日志分页">
+      <select name="pageSize" aria-label="每页条数"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+      <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+      <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+      <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+      <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+    </nav>
+  </div>
+</section>

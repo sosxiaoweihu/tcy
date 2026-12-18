@@ -100,6 +100,9 @@ function closeTab(pageName) {
 }
 
 function switchModule(moduleName) {
+  if (moduleName !== "同城") {
+    for (const id of promotionPages.values()) document.getElementById(id).hidden = true;
+  }
   if (moduleName !== "同城") document.getElementById("cityParametersPage").hidden = true;
   if (moduleName !== "同城") document.getElementById("cityExchangePage").hidden = true;
   if (moduleName !== "同城") document.getElementById("cityOrderWarningPage").hidden = true;

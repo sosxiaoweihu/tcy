@@ -1,0 +1,150 @@
+<form class="cc-create-page promotion-editor" aria-labelledby="promotionEditorTitle" hidden novalidate>
+  <header class="modal-header">
+    <h2 id="promotionEditorTitle">创建活动</h2>
+    <div class="promotion-editor-actions">
+      <span role="alert"></span>
+      <button type="button" class="btn" data-editor-close>取消</button>
+      <button type="submit" class="btn primary">提交</button>
+    </div>
+  </header>
+  <div class="promotion-editor-content">
+    <section class="promotion-basics" aria-label="活动信息">
+      <h3>活动信息</h3>
+      <div class="promotion-field" role="radiogroup" aria-label="选择业态">
+        <span class="ccc-required">选择业态：</span>
+        <div class="cc-create-choices">
+          <label><input type="radio" name="businessType" value="综超" required checked />综超</label>
+          <label><input type="radio" name="businessType" value="廊坊" />廊坊</label>
+          <label><input type="radio" name="businessType" value="便利店" />便利店</label>
+        </div>
+      </div>
+      <label class="promotion-field">
+        <span class="ccc-required">活动名称：</span>
+        <span class="promotion-counted"><input name="name" required maxlength="15" /><small>0/15</small></span>
+      </label>
+      <label class="promotion-field">
+        <span>活动描述：</span>
+        <span class="promotion-counted"><input name="description" maxlength="50" /><small>0/50</small></span>
+      </label>
+      <div class="promotion-field" role="group" aria-label="活动时间">
+        <span class="ccc-required">活动时间：</span>
+        <div class="promotion-date-control" data-promotion-date-range="活动时间" data-date-only data-range-required>
+          <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+          <input type="hidden" name="start" />
+          <input type="hidden" name="end" />
+        </div>
+      </div>
+      <div class="promotion-field promotion-channel-options" role="group" aria-label="活动渠道">
+        <span class="ccc-required">活动渠道：</span>
+        <div class="cc-create-choices">
+          <label><input type="checkbox" name="allChannels" />全选</label>
+          <label title="京东到家"><input type="checkbox" name="channels" value="jd" aria-label="京东到家" /><span class="cc-channel-badge" data-channel-badge="jd" aria-hidden="true">京</span></label>
+          <label title="美团外卖"><input type="checkbox" name="channels" value="mt" aria-label="美团外卖" /><span class="cc-channel-badge" data-channel-badge="mt" aria-hidden="true">美</span></label>
+          <label title="淘宝闪购"><input type="checkbox" name="channels" value="ele" aria-label="淘宝闪购" /><span class="cc-channel-badge" data-channel-badge="ele" aria-hidden="true">淘</span></label>
+          <label title="抖店"><input type="checkbox" name="channels" value="dou" aria-label="抖店" /><span class="cc-channel-badge" data-channel-badge="dou" aria-hidden="true">抖</span></label>
+        </div>
+      </div>
+    </section>
+    <section aria-label="设置门店">
+      <h3>设置门店</h3>
+      <div class="promotion-store-panels">
+        <div>
+          <label class="promotion-store-search"><input type="search" name="storeSearch" aria-label="查询全部门店" placeholder="请输入门店名称/ID搜索" /><span class="cc-create-search-icon" aria-hidden="true"></span></label>
+          <div class="promotion-store-heading"><label><input type="checkbox" name="allStores" />全部门店<span data-store-count></span></label></div>
+          <div class="promotion-store-list" data-stores></div>
+        </div>
+        <div>
+          <label class="promotion-store-search"><input type="search" name="selectedSearch" aria-label="查询已选门店" placeholder="请输入门店名称/ID搜索" /><span class="cc-create-search-icon" aria-hidden="true"></span></label>
+          <div class="promotion-store-heading"><span>已选门店<span data-selected-count></span></span><button type="button" class="link-button" data-clear-stores>删除全部</button></div>
+          <div class="promotion-store-list" data-selected-stores></div>
+        </div>
+      </div>
+    </section>
+    <section class="promotion-goods" aria-label="商品信息">
+      <h3>商品信息</h3>
+      <div class="promotion-item-tools">
+        <input name="itemSearch" aria-label="商品编码或名称" placeholder="请输入商品编码或名称" />
+        <button type="button" class="btn primary" data-add-item>点击添加</button>
+        <button type="button" class="btn outline" data-pick-item>筛选</button>
+        <button type="button" class="btn outline" data-import-items>批量导入</button>
+        <button type="button" class="btn outline" data-clear-items>全部清空</button>
+      </div>
+      <div class="promotion-scroll" tabindex="0" role="region" aria-label="活动商品列表，可横向滚动">
+        <table class="promotion-table promotion-items" aria-label="活动商品">
+          <colgroup><col style="width:58px" /><col style="width:110px" /><col style="width:160px" /><col style="width:94px" /><col style="width:110px" /><col style="width:145px" /><col style="width:207px" /><col style="width:74px" /></colgroup>
+          <thead><tr>
+            <th scope="col">序号<button type="button" class="cc-column-resize" aria-label="调整序号列宽"></button></th>
+            <th scope="col">商品编码<button type="button" class="cc-column-resize" aria-label="调整商品编码列宽"></button></th>
+            <th scope="col">商品名称<button type="button" class="cc-column-resize" aria-label="调整商品名称列宽"></button></th>
+            <th scope="col">售价(元)<button type="button" class="cc-column-resize" aria-label="调整售价列宽"></button></th>
+            <th scope="col">活动价(元)<button type="button" class="cc-column-resize" aria-label="调整活动价列宽"></button></th>
+            <th scope="col">补偿方式<button type="button" class="cc-column-resize" aria-label="调整补偿方式列宽"></button></th>
+            <th scope="col">特供价(元)/供应商承担比例%<button type="button" class="cc-column-resize" aria-label="调整补偿金额或比例列宽"></button></th>
+            <th scope="col">操作</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="cc-pagination promotion-pagination" aria-label="活动商品分页">
+        <select aria-label="每页条数" name="pageSize"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+        <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+        <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+        <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+        <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+      </nav>
+    </section>
+  </div>
+</form>
+<dialog class="promotion-dialog promotion-item-picker" aria-labelledby="promotionPickerTitle">
+  <header class="modal-header">
+    <h2 id="promotionPickerTitle"></h2>
+    <button class="icon-button" type="button" data-picker-close aria-label="关闭弹窗">×</button>
+  </header>
+  <div class="promotion-dialog-body">
+    <form class="promotion-catalog-search" role="search">
+      <label>商品：<input type="search" placeholder="名称，条码，货号，编码进行查询" /></label>
+      <button class="btn primary" type="submit">查询</button>
+      <button class="btn outline" type="reset">重置</button>
+    </form>
+    <div class="promotion-catalog promotion-scroll">
+      <table class="promotion-table" aria-label="可选商品">
+        <colgroup><col style="width:54px"><col style="width:21%"><col><col style="width:17%"><col style="width:21%"></colgroup>
+        <thead><tr>
+          <th scope="col"><input type="checkbox" aria-label="全选本页商品" /></th>
+          <th scope="col">商品编码</th><th scope="col">商品名称</th>
+          <th scope="col">货号</th><th scope="col">商品条码</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <nav class="cc-pagination promotion-pagination" aria-label="选择商品分页">
+      <span data-catalog-total></span>
+      <select aria-label="每页条数" name="pageSize"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+      <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+      <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+      <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+      <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+    </nav>
+    <div class="promotion-import" hidden>
+      <span>模板下载：</span>
+      <div>
+        <a class="link-button" download="促销商品导入模板.csv" href="data:text/csv;charset=utf-8,%EF%BB%BF商品编码,活动价%0D%0A">下载模板</a>
+        <span data-template-status role="status"></span>
+      </div>
+      <span>选择文件：</span>
+      <div class="promotion-import-tools">
+        <input type="file" accept=".csv,.txt" hidden aria-label="选择商品文件" />
+        <button type="button" class="btn primary" data-select-file title="支持 CSV、TXT 文件，也可直接粘贴商品编码和活动价">选择文件</button>
+        <button type="button" class="btn" data-run-import disabled>执行导入</button>
+        <span data-file-name></span>
+      </div>
+      <span>执行结果：</span>
+      <div class="promotion-import-result" role="status" tabindex="0">暂无导入结果</div>
+    </div>
+    <span role="alert"></span>
+  </div>
+  <footer class="promotion-dialog-actions">
+    <button class="btn" type="button" data-picker-close>取消</button>
+    <button class="btn primary" type="button" data-confirm-items>确定</button>
+  </footer>
+</dialog>

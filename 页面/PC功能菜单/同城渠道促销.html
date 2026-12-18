@@ -1,0 +1,128 @@
+<section class="content channel-promotion-page" id="cityChannelPromotionPage" hidden aria-label="同城渠道促销">
+  <div class="channel-promotion-business-card">
+    <div class="channel-promotion-business" role="radiogroup" aria-labelledby="channelPromotionBusinessLabel">
+      <span id="channelPromotionBusinessLabel">业态：</span>
+      <label><input type="radio" name="channelPromotionBusiness" value="综超" checked /> 综超</label>
+      <label><input type="radio" name="channelPromotionBusiness" value="廊坊" /> 廊坊</label>
+      <label><input type="radio" name="channelPromotionBusiness" value="便利店" /> 便利店</label>
+    </div>
+  </div>
+
+  <div class="promotion-card">
+    <form class="promotion-filters" aria-label="渠道促销筛选" novalidate>
+      <div class="promotion-filter-main">
+        <label class="promotion-field"><span>促销编码：</span><input name="code" placeholder="精确查询" /></label>
+        <div class="promotion-field" role="group" aria-labelledby="channelPromotionCreatedLabel">
+          <span id="channelPromotionCreatedLabel">创建时间：</span>
+          <div class="promotion-date-control" data-date-only data-promotion-date-range="创建时间">
+            <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+            <input type="hidden" name="createdStart" />
+            <input type="hidden" name="createdEnd" />
+          </div>
+        </div>
+        <label class="promotion-field"><span>活动状态：</span><select name="status"><option value="">请选择</option><option>生效</option><option>失效</option></select></label>
+        <div class="promotion-filter-actions">
+          <button class="btn outline" type="reset">重置</button>
+          <button class="btn primary" type="submit">查询</button>
+          <button class="link-button promotion-filter-toggle" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="channelPromotionFilters"></button>
+        </div>
+      </div>
+      <div class="promotion-filter-fields" id="channelPromotionFilters">
+        <label class="promotion-field"><span>活动名称：</span><input name="name" placeholder="模糊匹配查询" /></label>
+        <label class="promotion-field"><span>商品编码：</span><input name="products" placeholder="支持多码，用逗号隔开" /></label>
+        <label class="promotion-field"><span>门店：</span><select name="store"><option value="">请选择</option></select></label>
+        <label class="promotion-field"><span>促销渠道：</span><select name="channel"><option value="">全部</option><option>美团外卖</option><option>京东到家</option><option>淘宝闪购</option><option>抖店</option></select></label>
+        <label class="promotion-field"><span>活动来源：</span><select name="source"><option value="">请选择</option><option>ERP</option><option>三方</option></select></label>
+        <label class="promotion-field"><span>活动类型：</span><select name="type"><option value="">请选择</option><option selected>定价</option><option>满减</option></select></label>
+        <div class="promotion-field" role="group" aria-labelledby="channelPromotionDateLabel">
+          <span id="channelPromotionDateLabel">活动时间：</span>
+          <div class="promotion-date-control" data-promotion-date-range="活动时间">
+            <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始时间 至 截止时间</button>
+            <input type="hidden" name="start" />
+            <input type="hidden" name="end" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="promotion-toolbar channel-promotion-toolbar">
+      <div class="cc-more-wrap">
+        <button class="btn outline" type="button" aria-expanded="false" aria-controls="channelPromotionMore">作废促销</button>
+        <div class="cc-more-menu" id="channelPromotionMore" hidden>
+          <button type="button" data-void-scope="channelProduct">渠道商品部分作废</button>
+          <button type="button" data-void-scope="ruleProduct">规则部分作废</button>
+          <button type="button" data-void-scope="cityRule">同城规则整单作废</button>
+          <button type="button" data-void-scope="platformRule">平台规则整单作废</button>
+        </div>
+      </div>
+      <button class="btn outline" type="button" data-channel-promotion-action="export">导出</button>
+      <button class="btn outline" type="button" data-channel-promotion-action="tasks">查看任务</button>
+    </div>
+
+    <div class="promotion-scroll" role="region" aria-label="渠道促销列表，可横向滚动" tabindex="0">
+      <table class="promotion-table channel-promotion-table" aria-label="渠道促销列表">
+        <colgroup>
+          <col style="width:240px" /><col style="width:62px" /><col style="width:150px" />
+          <col style="width:186px" /><col style="width:102px" /><col style="width:80px" /><col style="width:96px" />
+          <col style="width:210px" /><col style="width:90px" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">活动信息<button class="cc-column-resize" type="button" aria-label="调整活动信息列宽"></button></th>
+            <th scope="col">渠道<button class="cc-column-resize" type="button" aria-label="调整渠道列宽"></button></th>
+            <th scope="col">门店信息<button class="cc-column-resize" type="button" aria-label="调整门店信息列宽"></button></th>
+            <th scope="col">活动时间<button class="cc-column-resize" type="button" aria-label="调整活动时间列宽"></button></th>
+            <th scope="col">活动来源<button class="cc-column-resize" type="button" aria-label="调整活动来源列宽"></button></th>
+            <th scope="col">活动价<button class="cc-column-resize" type="button" aria-label="调整活动价列宽"></button></th>
+            <th scope="col">活动状态<button class="cc-column-resize" type="button" aria-label="调整活动状态列宽"></button></th>
+            <th scope="col">创建信息<button class="cc-column-resize" type="button" aria-label="调整创建信息列宽"></button></th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <nav class="cc-pagination promotion-pagination" aria-label="渠道促销分页">
+      <select name="pageSize" aria-label="每页条数"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+      <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+      <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+      <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+      <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+    </nav>
+  </div>
+
+  <dialog class="promotion-dialog" aria-labelledby="channelPromotionDialogTitle">
+    <form>
+      <header class="modal-header">
+        <h2 id="channelPromotionDialogTitle"></h2>
+        <button class="icon-button channel-promotion-dialog-close" type="button" aria-label="关闭弹窗">×</button>
+      </header>
+      <div class="promotion-dialog-body"></div>
+      <footer class="promotion-dialog-actions">
+        <button class="btn channel-promotion-dialog-close" type="button">关闭</button>
+        <button class="btn primary" type="submit" hidden>确定</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog class="promotion-dialog channel-void-upload" aria-labelledby="channelVoidTitle">
+    <form>
+      <header class="modal-header">
+        <h2 id="channelVoidTitle"></h2>
+        <button type="button" class="icon-button" data-upload-close aria-label="关闭">×</button>
+      </header>
+      <div class="channel-void-files">
+        <input name="workbook" type="file" accept=".xlsx" hidden aria-label="选择文件" />
+        <button class="btn primary" type="button" data-choose-file>选择文件</button>
+        <span data-upload-name></span>
+        <a class="btn" download>下载模板</a>
+        <small>仅支持xlsx文件</small>
+        <span role="status"></span>
+      </div>
+      <footer class="promotion-dialog-actions">
+        <button class="btn" type="button" data-upload-close>取消</button>
+        <button class="btn primary" type="submit">上传</button>
+      </footer>
+    </form>
+  </dialog>
+</section>

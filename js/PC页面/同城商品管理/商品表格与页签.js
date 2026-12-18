@@ -171,6 +171,7 @@ function renderCategories() {
 }
 
 function renderPageTabs() {
+  for (const [pageName, id] of promotionPages) document.getElementById(id).hidden = activePage !== pageName;
   document.getElementById("cityParametersPage").hidden = activePage !== "同城参数配置";
   document.getElementById("cityExchangePage").hidden = activePage !== "同城换货单";
   document.getElementById("cityOrderWarningPage").hidden = activePage !== "订单预警";

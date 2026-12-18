@@ -1,0 +1,56 @@
+<section class="content delayed-promotion-page" id="cityDelayedPromotionPage" hidden aria-label="同城延迟促销">
+  <div class="promotion-card">
+    <form class="promotion-filters" aria-label="延迟促销筛选">
+      <label class="promotion-field"><span>促销编码：</span><input name="code" placeholder="精确查询" /></label>
+      <div class="promotion-field" role="group" aria-labelledby="delayedPromotionDateLabel">
+        <span id="delayedPromotionDateLabel">创建时间：</span>
+        <div class="promotion-date-control" data-date-only data-promotion-date-range="创建时间">
+          <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+          <input type="hidden" name="start" />
+          <input type="hidden" name="end" />
+        </div>
+      </div>
+      <div class="promotion-filter-actions">
+        <button class="btn outline" type="reset">重置</button>
+        <button class="btn primary" type="submit">查询</button>
+      </div>
+    </form>
+    <div class="promotion-scroll" role="region" aria-label="延迟促销列表" tabindex="0">
+      <table class="promotion-table" aria-label="延迟促销列表">
+        <colgroup>
+          <col style="width:190px" /><col style="width:120px" /><col style="width:94px" /><col style="width:68px" />
+          <col style="width:332px" /><col style="width:130px" /><col style="width:174px" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">促销编码<button type="button" class="cc-column-resize" aria-label="调整促销编码列宽"></button></th>
+            <th scope="col">活动名称<button type="button" class="cc-column-resize" aria-label="调整活动名称列宽"></button></th>
+            <th scope="col">促销类型<button type="button" class="cc-column-resize" aria-label="调整促销类型列宽"></button></th>
+            <th scope="col">来源<button type="button" class="cc-column-resize" aria-label="调整来源列宽"></button></th>
+            <th scope="col">促销时间段<button type="button" class="cc-column-resize" aria-label="调整促销时间段列宽"></button></th>
+            <th scope="col">渠道<button type="button" class="cc-column-resize" aria-label="调整渠道列宽"></button></th>
+            <th scope="col">创建时间</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <nav class="cc-pagination promotion-pagination" aria-label="延迟促销分页">
+      <select name="pageSize" aria-label="每页条数"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+      <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+      <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+      <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+      <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+    </nav>
+  </div>
+  <dialog class="promotion-dialog" aria-labelledby="delayedPromotionTitle">
+    <form method="dialog">
+      <header class="modal-header">
+        <h2 id="delayedPromotionTitle">活动详情</h2>
+        <button class="icon-button" aria-label="关闭">×</button>
+      </header>
+      <div class="promotion-dialog-body"><dl></dl></div>
+      <footer class="promotion-dialog-actions"><button class="btn">关闭</button></footer>
+    </form>
+  </dialog>
+</section>

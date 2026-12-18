@@ -1,0 +1,85 @@
+<section class="content city-promotion-page" id="cityPromotionPage" hidden aria-label="同城促销">
+  <div class="promotion-card">
+    <form class="promotion-filters" aria-label="促销筛选" novalidate>
+      <div class="promotion-filter-main">
+        <label class="promotion-field"><span>促销编码：</span><input name="code" placeholder="精确查询" /></label>
+        <label class="promotion-field"><span>活动名称：</span><input name="name" placeholder="模糊匹配查询" /></label>
+        <div class="promotion-field" role="group" aria-labelledby="promotionCreatedDateLabel">
+          <span id="promotionCreatedDateLabel">创建时间：</span>
+          <div class="promotion-date-control" data-date-only data-promotion-date-range="创建时间">
+            <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+            <input type="hidden" name="createdStart" />
+            <input type="hidden" name="createdEnd" />
+          </div>
+        </div>
+        <div class="promotion-filter-actions">
+          <button class="btn outline" type="reset">重置</button>
+          <button class="btn primary" type="submit">查询</button>
+          <button class="link-button promotion-filter-toggle" type="button" aria-label="展开筛选" aria-expanded="false" aria-controls="promotionFilterFields"></button>
+        </div>
+      </div>
+      <div class="promotion-filter-fields" id="promotionFilterFields">
+        <label class="promotion-field"><span>商品编码：</span><input name="products" placeholder="支持多码，用逗号隔开" /></label>
+        <label class="promotion-field"><span>活动来源：</span><select name="source"><option value="">请选择</option><option>ERP</option><option>三方</option></select></label>
+        <div class="promotion-field" role="group" aria-labelledby="promotionActivityDateLabel">
+          <span id="promotionActivityDateLabel">活动时间：</span>
+          <div class="promotion-date-control" data-date-only data-promotion-date-range="活动时间">
+            <button type="button" class="select-like promotion-date-trigger" aria-expanded="false">开始日期 至 截止日期</button>
+            <input type="hidden" name="activityStart" />
+            <input type="hidden" name="activityEnd" />
+          </div>
+        </div>
+        <label class="promotion-field"><span>活动状态：</span><select name="status"><option value="">请选择</option><option>待激活</option><option>已生效</option><option>已作废</option><option>已过期</option></select></label>
+        <label class="promotion-field"><span>创建人：</span><input name="creator" placeholder="请输入创建人" /></label>
+        <label class="promotion-field"><span>活动类型：</span><select name="type"><option value="">请选择</option><option>定价</option><option>特价</option></select></label>
+      </div>
+    </form>
+
+    <div class="promotion-toolbar">
+      <button class="btn primary" type="button" data-promotion-action="创建活动"><span aria-hidden="true">＋</span> 创建活动</button>
+    </div>
+    <div class="promotion-scroll" role="region" aria-label="活动列表，可横向滚动" tabindex="0">
+      <table class="promotion-table" aria-label="活动列表">
+        <colgroup>
+          <col style="width:168px" /><col style="width:106px" /><col style="width:182px" /><col style="width:94px" />
+          <col style="width:106px" /><col style="width:170px" /><col style="width:170px" /><col style="width:116px" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">活动名称<button type="button" class="cc-column-resize" aria-label="调整活动名称列宽"></button></th>
+            <th scope="col" class="promotion-channel-cell">渠道<button type="button" class="cc-column-resize" aria-label="调整渠道列宽"></button></th>
+            <th scope="col" class="promotion-activity-time-cell">活动时间<button type="button" class="cc-column-resize" aria-label="调整活动时间列宽"></button></th>
+            <th scope="col" class="promotion-activity-status-cell">活动状态<button type="button" class="cc-column-resize" aria-label="调整活动状态列宽"></button></th>
+            <th scope="col">活动类型/来源<button type="button" class="cc-column-resize" aria-label="调整活动类型和来源列宽"></button></th>
+            <th scope="col" class="promotion-info-cell">创建信息<button type="button" class="cc-column-resize" aria-label="调整创建信息列宽"></button></th>
+            <th scope="col" class="promotion-info-cell">操作信息<button type="button" class="cc-column-resize" aria-label="调整操作信息列宽"></button></th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <nav class="cc-pagination promotion-pagination" aria-label="活动分页">
+      <select aria-label="每页条数" name="pageSize"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>
+      <button class="btn" type="button" data-promotion-page="prev" aria-label="上一页">‹</button>
+      <div class="promotion-page-numbers" role="group" aria-label="页码"></div>
+      <button class="btn" type="button" data-promotion-page="next" aria-label="下一页">›</button>
+      <label>前往 <input type="number" name="pageJump" min="1" value="1" aria-label="前往页码" /> 页</label>
+    </nav>
+  </div>
+
+  <dialog class="promotion-dialog" aria-labelledby="promotionDialogTitle">
+    <form>
+      <header class="modal-header">
+        <h2 id="promotionDialogTitle"></h2>
+        <button type="button" class="icon-button promotion-dialog-close" aria-label="关闭弹窗">×</button>
+      </header>
+      <div class="promotion-dialog-body"></div>
+      <footer class="promotion-dialog-actions">
+        <button class="btn promotion-dialog-close" type="button">关闭</button>
+        <button class="btn primary" type="submit" hidden>确定</button>
+      </footer>
+    </form>
+  </dialog>
+  <!-- include: 页面/PC功能菜单/同城促销活动表单.html -->
+</section>

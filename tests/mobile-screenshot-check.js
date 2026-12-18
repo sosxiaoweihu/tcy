@@ -100,7 +100,13 @@
         if ($('#pmOverviewDownload').hidden || title.scrollWidth <= title.clientWidth ||
             $('#pmRows .pm-channel-name').textContent !== '美团外卖') throw new Error('下载菜单、商品名称省略或渠道文字显示异常');
       }],
-      ['同城商品管理',async()=>tool('#openCityProducts')],
+      ['同城商品管理',async()=>{
+        await tool('#openCityProducts');
+        const badges=[...doc.querySelectorAll('[data-cp-product-id="1"] .cp-tag')];
+        if ($('[data-cp-product-id="0"] .cp-tags') || badges.map(tag=>tag.textContent).join('、')!=='京、美、淘、抖、自营') {
+          throw new Error('仅已上架渠道应展示徽标');
+        }
+      }],
       ['商品管理全屏扫一扫',async()=>{
         click('[data-cp-scan]');
         const pageRect=$('#cityProductsPage').getBoundingClientRect(),scanRect=$('#cpScanDialog').getBoundingClientRect();
@@ -114,6 +120,16 @@
         click('[data-cp-scan-close]');
         if (!$('.cp-scan-sheet').hidden || $('.cp-search input').value !== '' ||
             !$('.cp-list').textContent.includes('迷彩千禧')) throw new Error('扫码关闭未保留列表');
+      }],
+      ['商品渠道混合上下架',async()=>{
+        click('[data-cp-detail="1"]');
+        click('[data-cp-channel][aria-label="京东到家上下架"]');
+        click('[data-cp-save-channels]');
+        click('[data-cp-back]');
+        const card=$('[data-cp-product-id="1"]');
+        if (card.querySelector('.cp-tag[data-channel="jd"]') || card.querySelectorAll('.cp-tag').length!==4) {
+          throw new Error('保存下架后，列表应只隐藏对应渠道徽标');
+        }
       }],
       ['商品搜索结果',async()=>{const form=$('.cp-search');form.querySelector('input').value='番茄';form.dispatchEvent(new app.Event('submit',{bubbles:true,cancelable:true}));}],
       ['批量管理全选',async()=>{click('[data-cp-back]');click('[data-cp-batch]');click('[data-cp-all]');}],
@@ -176,6 +192,22 @@
           if(Math.abs(width-rect.width*2)>3||Math.abs(height-rect.height*2)>3)throw new Error(`尺寸异常：${width}×${height}，目标${rect.width}×${rect.height}`);
           if(height/width<1.8||height/width>2.4)throw new Error('截图包含手机外内容或被截断');
           const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
+          if (name === '同城商品管理' || name === '商品渠道混合上下架') {
+            const shades = {jd:[82,196,26],meituan:[255,188,24],taobao:[255,122,33],douyin:[36,38,49],self:[22,119,255]};
+            const badges = doc.querySelectorAll('[data-cp-product-id="1"] .cp-tag');
+            for (const badge of badges) {
+              const expected = shades[badge.dataset.channel];
+              const box = badge.getBoundingClientRect();
+              const sample = ctx.getImageData(
+                Math.round((box.left - rect.left) * 2),
+                Math.round((box.top - rect.top) * 2),
+                Math.round(box.width * 2), Math.round(box.height * 2)
+              ).data;
+              const fillPresent = sample.some((channel, index) => index % 4 === 0 &&
+                channel === expected[0] && sample[index + 1] === expected[1] && sample[index + 2] === expected[2]);
+              if (!fillPresent) throw new Error(`${badge.textContent}的渠道颜色未绘制到 PNG`);
+            }
+          }
           if (name === '饿了么顾客退款卡片' || name === '淘宝闪购首屏退款卡片') {
             const thumb = $('.im-refund-product-image').getBoundingClientRect();
             const sample = ctx.getImageData(

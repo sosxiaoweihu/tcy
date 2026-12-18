@@ -3,28 +3,48 @@
   const entry = document.getElementById('openCityProducts');
   const $ = s => page.querySelector(s);
   const categories = ['水果类','蔬菜类','肉品类','家禽类','水产类','蛋品类','散称干货类','熟食类','烘焙类','面点类','腌腊类','豆制品类'];
-  const channels = ['京东到家','美团外卖','饿百','抖店','自营'];
+  const channelBadges = {
+    '京东到家': {theme:'jd', text:'京'},
+    '美团外卖': {theme:'meituan', text:'美'},
+    '饿百': {theme:'taobao', text:'淘'},
+    '抖店': {theme:'douyin', text:'抖'},
+    '自营': {theme:'self', text:'自营'}
+  };
+  const channels = Object.keys(channelBadges);
   const seed = [
     {id:0,name:'迷彩千禧小番茄约400g',code:'11001815',barcode:'3112000304303',price:'11.90',stock:0},
-    {id:1,name:'越南白心火龙果约550g/个',code:'11001874',barcode:'3112000202388',price:'4.71',stock:999,tags:channels},
+    {id:1,name:'越南白心火龙果约550g/个',code:'11001874',barcode:'3112000202388',price:'4.71',stock:999},
     {id:2,name:'国产红心火龙果径约60mm约550g/个',code:'11001883',barcode:'3112000202555',price:'6.14',stock:999},
     {id:3,name:'黄金百香果2粒装约110g',code:'11001058',barcode:'2104290',price:'4.90',stock:999},
-    {id:4,name:'上好佳能薯片-美滋番茄味85g',code:'32600205',barcode:'6926265352224',price:'7.10',stock:24,tags:channels,searchOnly:true},
-    {id:5,name:'今麦郎拉面范浓情番茄牛肉面五连包131g*5',code:'35001046',barcode:'6921555574706',price:'25.90',stock:5,tags:['美团外卖','饿百','抖店','自营'],searchOnly:true},
-    {id:6,name:'洽洽喀吱脆鸡汁番茄薯片51g',code:'32600267',barcode:'6921487839267',price:'3.70',stock:71,tags:channels,searchOnly:true},
-    {id:7,name:'统一茄皇番茄鸡蛋面桶120g',code:'35000413',barcode:'6925303795214',price:'6.25',stock:69,tags:channels,searchOnly:true}
+    {id:4,name:'上好佳能薯片-美滋番茄味85g',code:'32600205',barcode:'6926265352224',price:'7.10',stock:24,searchOnly:true},
+    {id:5,name:'今麦郎拉面范浓情番茄牛肉面五连包131g*5',code:'35001046',barcode:'6921555574706',price:'25.90',stock:5,offChannels:['京东到家'],searchOnly:true},
+    {id:6,name:'洽洽喀吱脆鸡汁番茄薯片51g',code:'32600267',barcode:'6921487839267',price:'3.70',stock:71,searchOnly:true},
+    {id:7,name:'统一茄皇番茄鸡蛋面桶120g',code:'35000413',barcode:'6925303795214',price:'6.25',stock:69,searchOnly:true}
   ];
   const searchOrder = [4,5,0,6,7,1,2,3];
-  const detailChannels = ['自营','京东到家','美团外卖','饿百','抖店'];
+  const detailChannels = ['自营',...channels.filter(name=>name!=='自营')];
   const specs = ['约400g','约550g/个','约550g/个','约110g','85g','131g*5','51g','120g'];
   const units = ['盒','个','个','盒','罐','包','袋','桶'];
   const stores = ['联家西藏路店','联家长江路店','联家望江路店'];
   const data = new Map(stores.map(s => [s,seed.map(p=>({...p,available:![0,2].includes(p.id),paused:[0,2].includes(p.id),
-    channelStates:detailChannels.filter(name=>!p.tags||p.tags.includes(name)).map(name=>({name,price:p.id===4?['6.50','6.50','7.20','8.60','7.10'][detailChannels.indexOf(name)]:p.price,available:![0,2].includes(p.id)}))
+    channelStates:detailChannels.map((name,index)=>({
+      name,
+      price:p.id===4?['6.50','6.50','7.20','8.60','7.10'][index]:p.price,
+      available:![0,2].includes(p.id)&&!p.offChannels?.includes(name)
+    }))
   }))]));
   let store=stores[0],category=categories[0],status='全部',keyword='',results=false,selected=new Set(),visible=[],timer;
   let detailProduct=null,draftChannels=[],listScroll=0,detailTriggerId=null;
   function toast(message){$('.cp-toast').textContent=message;$('.cp-toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('.cp-toast').hidden=true,1800);}
+  function renderChannelTags(product){
+    const available=new Set(product.channelStates.filter(channel=>channel.available).map(channel=>channel.name));
+    if(!available.size)return '';
+    const tags=channels.filter(name=>available.has(name)).map(name=>{
+      const {theme,text}=channelBadges[name];
+      return `<span role="listitem" class="cp-tag" data-channel="${theme}" aria-label="${name}" title="${name}">${text}</span>`;
+    });
+    return `<div class="cp-tags" role="list" aria-label="已上架渠道">${tags.join('')}</div>`;
+  }
   function render(){
     const products=data.get(store),down=products.filter(p=>!p.searchOnly&&!p.available).length;
     page.classList.toggle('cp-results',results);
@@ -50,7 +70,7 @@
       :products.filter(p=>!p.searchOnly&&category==='水果类'&&(status==='全部'||status==='可售'&&p.available||status==='禁售'&&!p.available||status==='售罄'&&p.stock===0));
     $('.cp-list').innerHTML=visible.length?visible.map(p=>{
       const [whole,cents]=p.price.split('.');
-      return `<article class="cp-card" data-cp-product-id="${p.id}">${results?`<input class="cp-check" type="checkbox" data-id="${p.id}" aria-label="选择${p.name}" ${selected.has(p.id)?'checked':''}>`:''}<div class="cp-photo cp-photo-${p.id}" role="img" aria-label="${p.name}"></div><div class="cp-info"><h2><button type="button" class="cp-detail-link" data-cp-detail="${p.id}" aria-label="查看${p.name}详情">${p.name}</button></h2><div class="cp-meta">商品编码: ${p.code}</div><div class="cp-meta">条形码: ${p.barcode}</div>${p.tags?`<div class="cp-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="cp-price-row"><span class="cp-price">¥<b>${whole}</b>.${cents}</span><span class="cp-stock">库存${p.stock}件</span></div></div>${results?'':`<div class="cp-actions"><button type="button" data-action="up" data-id="${p.id}">上架</button><button type="button" data-action="down" data-id="${p.id}">下架</button><button type="button" data-action="pause" data-id="${p.id}" class="${p.paused?'active':''}">临时下架</button></div>`}</article>`;
+      return `<article class="cp-card" data-cp-product-id="${p.id}">${results?`<input class="cp-check" type="checkbox" data-id="${p.id}" aria-label="选择${p.name}" ${selected.has(p.id)?'checked':''}>`:''}<div class="cp-photo cp-photo-${p.id}" role="img" aria-label="${p.name}"></div><div class="cp-info"><h2><button type="button" class="cp-detail-link" data-cp-detail="${p.id}" aria-label="查看${p.name}详情">${p.name}</button></h2><div class="cp-meta">商品编码: ${p.code}</div><div class="cp-meta">条形码: ${p.barcode}</div>${renderChannelTags(p)}<div class="cp-price-row"><span class="cp-price">¥<b>${whole}</b>.${cents}</span><span class="cp-stock">库存${p.stock}件</span></div></div>${results?'':`<div class="cp-actions"><button type="button" data-action="up" data-id="${p.id}">上架</button><button type="button" data-action="down" data-id="${p.id}">下架</button><button type="button" data-action="pause" data-id="${p.id}" class="${p.paused?'active':''}">临时下架</button></div>`}</article>`;
     }).join(''):'<p class="cp-empty">暂无符合条件的商品</p>';
     $('.cp-batch').hidden=!results||!!detailProduct;
     $('[data-cp-selected]').textContent=`已选${selected.size}件`;
