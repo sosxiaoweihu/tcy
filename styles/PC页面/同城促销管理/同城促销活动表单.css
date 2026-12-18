@@ -209,7 +209,12 @@
   border: 1px solid #ebebeb;
   border-radius: var(--radius-sm);
 }
-.promotion-import-result:not(.has-result) {
+.promotion-import [data-store-hint] { grid-column: 1 / -1; color: var(--color-text-secondary); }
+.promotion-store-notice {
+  grid-column: 1 / -1;
+  color: var(--color-danger);
+}
+.promotion-import-result:not([hidden]):not(.has-result) {
   display: grid;
   place-items: center;
   color: #969ba5;

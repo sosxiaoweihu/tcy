@@ -47,6 +47,9 @@
     </section>
     <section aria-label="设置门店">
       <h3>设置门店</h3>
+      <div class="promotion-item-tools">
+        <button type="button" class="btn outline" data-import-stores>批量导入门店</button>
+      </div>
       <div class="promotion-store-panels">
         <div>
           <label class="promotion-store-search"><input type="search" name="storeSearch" aria-label="查询全部门店" placeholder="请输入门店名称/ID搜索" /><span class="cc-create-search-icon" aria-hidden="true"></span></label>
@@ -138,7 +141,9 @@
         <button type="button" class="btn" data-run-import disabled>执行导入</button>
         <span data-file-name></span>
       </div>
-      <span>执行结果：</span>
+      <div class="promotion-store-notice" hidden>说明：<br />导入门店：已添加门店会被清除，以最新导入表格中门店添加。</div>
+      <span data-store-hint role="status" hidden></span>
+      <span data-result-label>执行结果：</span>
       <div class="promotion-import-result" role="status" tabindex="0">暂无导入结果</div>
     </div>
     <span role="alert"></span>

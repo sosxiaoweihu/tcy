@@ -118,7 +118,15 @@ function bindPromotionEditor(page, save) {
     renderStores();
   });
 
-  const goods = bindPromotionItems(form, page.querySelector(".promotion-item-picker"), examples);
+  const goods = bindPromotionItems(form, page.querySelector(".promotion-item-picker"), examples, {
+    currentStores,
+    replace(ids) {
+      selected().clear();
+      for (const id of ids) selected().add(id);
+      fields.storeSearch.value = fields.selectedSearch.value = "";
+      renderStores();
+    }
+  });
 
   function returnToList() {
     dates.close();
@@ -191,7 +199,7 @@ function bindPromotionEditor(page, save) {
   };
 }
 
-function bindPromotionItems(form, picker, examples) {
+function bindPromotionItems(form, picker, examples, storeSelection) {
   const table = form.querySelector(".promotion-items");
   const body = table.tBodies[0];
   const pagination = bindPromotionPagination(form, render);
@@ -211,6 +219,7 @@ function bindPromotionItems(form, picker, examples) {
   const runImport = importer.querySelector("[data-run-import]");
   const result = importer.querySelector(".promotion-import-result");
   const fileName = importer.querySelector("[data-file-name]");
+  const storeHint = importer.querySelector("[data-store-hint]");
   const templateStatus = importer.querySelector("[data-template-status]");
   let sourceFile;
   let importedItems = [];
@@ -358,12 +367,26 @@ function bindPromotionItems(form, picker, examples) {
     event.target.closest("tr")?.querySelector("input:enabled")?.click();
   });
 
-  function openPicker(importing) {
-    picker.querySelector("h2").textContent = importing ? "批量导入商品" : "选择商品";
+  const template = importer.querySelector("[download]");
+  const selectFile = importer.querySelector("[data-select-file]");
+  let importingStores = false;
+
+  function openPicker(mode = "catalog") {
+    const importing = mode !== "catalog";
+    importingStores = mode === "stores";
+    importer.querySelector(".promotion-store-notice").hidden = !importingStores;
+    importer.querySelector("[data-result-label]").hidden = result.hidden = importingStores;
+    const target = importingStores ? "门店" : "商品";
+    const columns = importingStores ? "门店编码" : "商品编码,活动价";
+    template.download = `促销${target}导入模板.csv`;
+    template.href = `data:text/csv;charset=utf-8,%EF%BB%BF${columns}%0D%0A`;
+    file.setAttribute("aria-label", `选择${target}文件`);
+    selectFile.title = "支持 CSV、TXT 文件，也可直接粘贴" + columns.replace(",", "和");
+    picker.querySelector("h2").textContent = importing ? "批量导入" + target : "选择商品";
     queryForm.hidden = catalog.hidden = catalogNav.hidden = importing;
     importer.hidden = !importing;
     picker.querySelector("footer [data-picker-close]").textContent = importing ? "关闭" : "取消";
-    file.value = templateStatus.textContent = "";
+    file.value = "";
     selectSource(null);
     if (!importing) {
       pickerSearch.value = search.value;
@@ -387,20 +410,23 @@ function bindPromotionItems(form, picker, examples) {
     const item = catalogItems.get(query) || candidates.find(item => item.name === query) || (candidates.length === 1 && candidates[0]);
     if (item) append([blankItem(item)]);
     else if (/^\d+$/.test(query)) append([blankItem({ code: query, name: "演示商品" + query })]);
-    else openPicker(false);
+    else openPicker();
   }
 
-  form.querySelector("[data-add-item]").addEventListener("click", () => openPicker(false));
+  form.querySelector("[data-add-item]").addEventListener("click", () => openPicker());
   search.addEventListener("keydown", event => {
     if (event.key !== "Enter") return;
     event.preventDefault();
     addItem();
   });
-  form.querySelector("[data-pick-item]").addEventListener("click", () => openPicker(false));
-  form.querySelector("[data-import-items]").addEventListener("click", () => openPicker(true));
+  form.querySelector("[data-pick-item]").addEventListener("click", () => openPicker());
+  form.querySelector("[data-import-stores]").addEventListener("click", () => openPicker("stores"));
+  form.querySelector("[data-import-items]").addEventListener("click", () => openPicker("products"));
   picker.querySelectorAll("[data-picker-close]").forEach(button => button.addEventListener("click", () => picker.close()));
   function selectSource(source) {
     sourceFile = source;
+    storeHint.hidden = true;
+    templateStatus.textContent = "";
     importedItems = [];
     error.textContent = "";
     fileName.textContent = fileName.title = source?.name || "";
@@ -409,10 +435,10 @@ function bindPromotionItems(form, picker, examples) {
     runImport.disabled = !source;
   }
 
-  importer.querySelector("[download]").addEventListener("click", () => {
+  template.addEventListener("click", () => {
     templateStatus.textContent = "已发起下载";
   });
-  importer.querySelector("[data-select-file]").addEventListener("click", () => file.click());
+  selectFile.addEventListener("click", () => file.click());
   file.addEventListener("change", () => {
     selectSource(file.files[0]);
     file.value = "";
@@ -422,28 +448,11 @@ function bindPromotionItems(form, picker, examples) {
     const content = event.clipboardData.getData("text/plain");
     if (!content.trim()) return;
     event.preventDefault();
-    selectSource(new File([content], "粘贴的商品.txt"));
+    selectSource(new File([content], importingStores ? "粘贴的门店.txt" : "粘贴的商品.txt"));
   });
 
-  runImport.addEventListener("click", async () => {
-    const source = sourceFile;
-    runImport.disabled = true;
-    error.textContent = "";
-    importedItems = [];
-    result.textContent = "正在读取文件…";
-    let content;
-    try {
-      content = await source.text();
-    } catch {
-      if (source === sourceFile) {
-        result.textContent = "文件读取失败，请重新选择";
-        runImport.disabled = false;
-      }
-      return;
-    }
-    if (source !== sourceFile || !picker.open) return;
+  function parseProducts(content, details) {
     const existing = new Set(items.map(item => item.code));
-    const details = [];
     content.split(/\r?\n/).forEach((line, index) => {
       if (!line.trim()) return;
       const [code, price = "", extra] = line.trim().split(/[,，\t]/).map(value => value.trim());
@@ -457,6 +466,41 @@ function bindPromotionItems(form, picker, examples) {
         importedItems.push(blankItem(catalogItems.get(code) || { code, name: "演示商品" + code }, price));
       }
     });
+  }
+
+  runImport.addEventListener("click", async () => {
+    const source = sourceFile;
+    runImport.disabled = true;
+    error.textContent = "";
+    importedItems = [];
+    result.textContent = "正在读取文件…";
+    let content;
+    try {
+      content = await source.text();
+    } catch {
+      if (source === sourceFile) {
+        (importingStores ? error : result).textContent = "文件读取失败，请重新选择";
+        runImport.disabled = false;
+      }
+      return;
+    }
+    if (source !== sourceFile || !picker.open) return;
+    if (importingStores) {
+      const available = new Set(storeSelection.currentStores().map(([id]) => id));
+      const codes = new Set(content.split(/[,，\s]+/).filter(id => id && id !== "门店编码"));
+      importedItems = [...codes].filter(id => available.has(id));
+      const skipped = codes.size - importedItems.length;
+      if (!importedItems.length) error.textContent = "未找到当前业态的有效门店，请重新选择文件";
+      else if (skipped) error.textContent = `有 ${skipped} 个门店编码未匹配，确定后仅保留匹配的 ${importedItems.length} 家门店`;
+      else {
+        storeHint.hidden = false;
+        storeHint.textContent = "请点击「确定」完成导入";
+      }
+      runImport.disabled = false;
+      return;
+    }
+    const details = [];
+    parseProducts(content, details);
     result.classList.add("has-result");
     result.textContent = [
       `可导入 ${importedItems.length} 条，跳过 ${details.length} 条。`,
@@ -473,8 +517,14 @@ function bindPromotionItems(form, picker, examples) {
       else error.textContent = "请选择要添加的商品";
       return;
     }
-    if (importedItems.length) append(importedItems);
-    else error.textContent = sourceFile ? "请先成功执行导入" : "请先选择文件";
+    if (!importedItems.length) {
+      error.textContent = sourceFile ? "请先成功执行导入" : "请先选择文件";
+    } else if (importingStores) {
+      storeSelection.replace(importedItems);
+      picker.close();
+    } else {
+      append(importedItems);
+    }
   });
 
   return {
